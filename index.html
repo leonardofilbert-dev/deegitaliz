@@ -1,242 +1,290 @@
 <!DOCTYPE html>
-<html lang="id"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>DeegiZ - Firebase Aman</title>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DeegitaliZ - Member Privat</title>
 <style>
-:root{--bg:#eef2ff;--card:#fff;--text:#0f172a;--muted:#64748b;--accent:#4f46e5;--accent2:#7c3aed;--border:#e2e8f0}
-*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,sans-serif;background:var(--bg);color:var(--text)}
-button{cursor:pointer;border:none;font-family:inherit}
-.top{display:flex;align-items:center;justify-content:space-between;padding:12px 16px;background:var(--card);border-bottom:1px solid var(--border);position:sticky;top:0;z-index:20}
-.logo{display:flex;gap:10px;align-items:center;font-weight:800;font-size:20px}.logo i{width:38px;height:38px;border-radius:12px;background:linear-gradient(135deg,var(--accent),var(--accent2));display:flex;align-items:center;justify-content:center;color:#fff;font-style:normal}
-.layout{display:flex;max-width:1200px;margin:0 auto;gap:16px;padding:16px}
-.sidebar{width:260px;flex-shrink:0;background:var(--card);border:1px solid var(--border);border-radius:16px;padding:14px;height:fit-content;position:sticky;top:70px}
-.main{flex:1;min-width:0}.card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:16px}
-.navItem{display:flex;gap:10px;padding:10px 12px;border-radius:12px;cursor:pointer;font-weight:600;font-size:14px}.navItem.active,.navItem:hover{background:var(--bg)}
-.btnMain{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;padding:11px 16px;border-radius:12px;font-weight:700;width:100%}
-.btnGhost{background:var(--bg);padding:10px 14px;border-radius:12px;font-weight:700;width:100%;margin-top:8px}
-.btnSmall{padding:7px 10px;border-radius:10px;font-weight:700;font-size:13px}
-input,textarea{width:100%;padding:11px 12px;border:1px solid var(--border);border-radius:12px;margin:6px 0;background:#fff;color:#111}
-.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
-.qCard{display:flex;gap:10px;align-items:center;background:var(--card);border:1px solid var(--border);border-radius:14px;padding:12px;cursor:pointer}
-.qCard b{display:block}.qCard small{color:var(--muted)}
-.mod{display:flex;gap:12px;background:var(--card);border:1px solid var(--border);border-radius:16px;padding:14px;margin-bottom:12px}
-.mod img{width:110px;height:80px;object-fit:cover;border-radius:12px;background:#ddd}
-.progress{height:8px;background:#e2e8f0;border-radius:99px;overflow:hidden}.progress i{display:block;height:100%;background:linear-gradient(90deg,var(--accent),var(--accent2))}
-.badge{font-size:11px;padding:3px 8px;border-radius:99px;background:#e0e7ff;color:var(--accent);font-weight:700}
-.modal{position:fixed;inset:0;background:rgba(0,0,0,.5);display:none;align-items:flex-end;justify-content:center;z-index:99}.modal.open{display:flex}.modalBox{background:#fff;width:100%;max-width:560px;max-height:92vh;overflow:auto;border-radius:20px 20px 0 0;padding:18px}
-.loginWrap{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:16px}.loginCard{width:100%;max-width:420px}
-.chip{font-size:12px;padding:4px 8px;border-radius:99px;background:var(--bg);font-weight:700}
-.themeBtn{padding:9px 12px;border-radius:99px;color:#fff;font-weight:700}
-.gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.gallery img{width:100%;height:90px;object-fit:cover;border-radius:10px}
-@media(max-width:820px){.layout{flex-direction:column}.sidebar{width:100%;position:static}.grid3{grid-template-columns:1fr 1fr}}
-@media(max-width:480px){.grid3{grid-template-columns:1fr}}
+*{box-sizing:border-box;font-family:Inter,Arial,sans-serif}
+body{margin:0;background:#070B14;color:white}
 .hidden{display:none!important}
-</style></head>
+.top{padding:14px 16px;background:#111827;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:20;border-bottom:1px solid #1f2937}
+.logo{font-weight:900;font-size:20px}.logo span{color:#00E676}
+.btn{background:#00E676;color:#000;border:none;padding:13px;border-radius:12px;font-weight:800;cursor:pointer;width:100%}
+.btn2{background:#1e293b;color:white;border:none;padding:10px 14px;border-radius:10px;cursor:pointer}
+.btn3{background:#7c3aed;color:white;border:none;padding:11px;border-radius:10px;cursor:pointer;width:100%;font-weight:700}
+.card{background:#111827;border:1px solid #1f2937;border-radius:18px;padding:16px;margin:14px}
+input,textarea,select{width:100%;padding:12px;border-radius:11px;border:1px solid #334155;margin:7px 0;background:#0b1220;color:white;outline:none}
+.nav{display:flex;gap:6px;padding:12px;overflow-x:auto}
+.nav button{white-space:nowrap;padding:11px 14px;border-radius:20px;border:none;background:#1e293b;color:white;font-weight:700;cursor:pointer}
+.nav button.active{background:#00E676;color:#000}
+.modul{background:#0b1220;border-radius:14px;padding:13px;margin-bottom:11px;border:1px solid #1f2937}
+.badge{background:#00E676;color:#000;padding:4px 9px;border-radius:20px;font-size:11px;font-weight:800}
+.flex{display:flex;gap:10px}.flex>*{flex:1}
+.center{text-align:center;padding:20px}
+.lock{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px}
+.lock-box{background:#111827;border:1px solid #1f2937;padding:24px;border-radius:22px;width:100%;max-width:420px}
+.note{font-size:12px;color:#94a3b8;line-height:1.6}
+.video-box{width:100%;aspect-ratio:16/9;background:#000;border-radius:12px;overflow:hidden;margin:8px 0}
+.video-box iframe{width:100%;height:100%;border:none}
+.prompt-box{background:#0b1220;border:1px dashed #00E676;border-radius:12px;padding:12px;margin:10px 0;font-size:13px;line-height:1.6;white-space:pre-wrap}
+</style>
+</head>
 <body>
-<div id="authPage" class="loginWrap"><div class="loginCard card">
-<div style="text-align:center"><div style="font-size:44px">🎓</div><h2>DeegiZ - Firebase</h2><p style="color:var(--muted);font-size:14px">Aman • Nyambung Antar HP • Server Google</p><p id="statusFirebase" style="font-size:12px;color:#059669">● Menghubungkan ke Firebase...</p></div>
-<div id="loginForm"><input id="lUser" placeholder="Username"><input id="lPass" type="password" placeholder="Kata Sandi"><button class="btnMain" onclick="doLogin()">Masuk →</button><button class="btnGhost" onclick="showReg()">Belum Punya Akun? Daftar Sekarang</button><div style="background:#fef9c3;padding:10px;border-radius:12px;font-size:13px;margin-top:12px">Cara pertama kali:<br>1. Daftar username <b>admin</b> dulu<br>2. Di Firebase Console > Firestore > users > cari admin > ubah role jadi <b>Admin</b> & approved jadi <b>true</b><br>3. Login lagi sebagai Admin</div></div>
-<div id="regForm" class="hidden"><input id="rName" placeholder="Nama Lengkap"><input id="rUser" placeholder="Username (tanpa spasi)"><input id="rPass" type="password" placeholder="Buat Kata Sandi (min 6)"><button class="btnMain" onclick="doRegister()">Daftar & Minta Persetujuan Admin</button><button class="btnGhost" onclick="showLogin()">Sudah Punya Akun? Masuk</button></div>
-</div></div>
 
-<div id="appPage" class="hidden">
-<div class="top"><div class="logo"><i>D</i> DeegiZ <span style="font-size:11px;background:#dcfce7;color:#059669;padding:3px 8px;border-radius:99px">● FIREBASE LIVE</span></div><div style="display:flex;gap:8px;align-items:center"><span id="helloUser" class="chip">Halo</span><button class="btnSmall" onclick="openChangePass()" style="background:#fef3c7">🔑 Ganti Sandi</button><button class="btnSmall" onclick="doLogout()" style="background:#fee2e2">Keluar</button></div></div>
-<div class="layout">
-<aside class="sidebar">
-<div style="text-align:center"><div style="width:64px;height:64px;border-radius:50%;background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;display:flex;align-items:center;justify-content:center;font-size:28px;margin:0 auto" id="avatarLetter">D</div><b id="sideName">User</b><div style="font-size:12px;color:var(--muted)" id="sideRole">Member</div><div style="display:flex;gap:6px;justify-content:center;margin-top:8px"><span class="chip">🔥 Streak 7 Hari</span><span class="chip">⭐ 80 XP</span></div></div>
-<div style="margin-top:14px"><b style="font-size:12px;color:var(--muted)">MENU UTAMA</b>
-<div class="navItem active" onclick="setNav(this)">🏠 Home</div>
-<div class="navItem" onclick="setNav(this);openDeegiLink()">🔗 DeegiZLink</div>
-<div class="navItem" onclick="setNav(this);openLibrary()">📚 DeegiZ Library</div>
-<div class="navItem" onclick="setNav(this);openGallery()">🖼️ Gallery Anda</div>
-<div class="navItem" onclick="setNav(this);openProgres()">📈 Progres Belajar</div>
-<div class="navItem" onclick="setNav(this);openCatatan()">📝 Catatan Saya</div>
-<div class="navItem" onclick="setNav(this);openMemberList()">👥 Lihat Member <span class="badge" id="memberCountSide">0</span></div>
-<div class="navItem" id="navApproval" onclick="setNav(this);openApproval()">✅ Persetujuan Pendaftar <span class="badge" id="pendingBadge">0</span></div>
+<!-- PUBLIK -->
+<div id="pagePublic">
+  <div class="top"><div class="logo">Deegitali<span>Z</span></div><button class="btn2" onclick="showLogin()">Masuk 🔒</button></div>
+  <div class="center">
+    <span class="badge">🔥 MEMBER PRIVAT - HANYA UNDANGAN</span>
+    <h1>Belajar Bikin Web App,<br>Jual Prompt AI,<br>Cuan Dari HP.</h1>
+    <p style="color:#cbd5e1">Tanpa coding. Langsung praktek, langsung bisa jual lagi.</p>
+    <div class="card" style="text-align:left"><h3>🚀 Di Dalam Ada Apa?</h3><p>✅ Modul Belajar Video<br>✅ Bikin Web App Pakai AI<br>✅ Prompt AI Siap Jual Lagi<br>✅ Link Promot & Testimoni</p><button class="btn" onclick="showLogin()">🔒 MASUK JADI MEMBER</button><p class="note">Hanya yang punya Kode Undangan dari Admin yang bisa daftar. Minta kode via WA.</p><button class="btn2" onclick="mintaAkses()" style="width:100%">Minta Kode Via WA 📲</button></div>
+    <div class="card" style="text-align:left"><h3>⭐ Testimoni</h3><div id="testiPublic"></div></div>
+  </div>
 </div>
-<div style="margin-top:14px"><b style="font-size:12px;color:var(--muted)">TEMA</b>
-<button class="btnGhost" onclick="toggleThemePanel()">🎨 Ganti Tema</button>
-<div id="themePanel" style="display:none;margin-top:10px"><div style="display:flex;gap:6px;flex-wrap:wrap">
-<button class="themeBtn" style="background:#4f46e5" onclick="setTheme('ungu')">Ungu</button>
-<button class="themeBtn" style="background:#0ea5e9" onclick="setTheme('biru')">Biru</button>
-<button class="themeBtn" style="background:#059669" onclick="setTheme('hijau')">Hijau</button>
-<button class="themeBtn" style="background:#ea580c" onclick="setTheme('orange')">Orange</button>
-<button class="themeBtn" style="background:#db2777" onclick="setTheme('pink')">Pink</button>
-<button class="themeBtn" style="background:#0891b2" onclick="setTheme('tosca')">Tosca</button>
-</div></div></div>
-<div style="margin-top:14px"><button class="btnMain" onclick="openUangKopi()">☕ Uang Kopi</button></div>
-</aside>
-<main class="main">
-<div class="card" style="background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;border:none"><h2 style="margin:0">Selamat Datang Kembali 👋</h2><p style="opacity:.9;font-size:14px">Data kamu sekarang tersimpan di Firebase, aman & nyambung ke semua HP!</p><button onclick="openProgres()" style="background:#fff;color:#111;padding:10px 16px;border-radius:99px;font-weight:800">▶ Lanjutkan Belajar</button> <button onclick="openDeegiLink()" style="background:rgba(255,255,255,.2);color:#fff;padding:10px 16px;border-radius:99px;font-weight:700">🔗 DeegiZLink</button></div>
-<div class="grid3" style="margin:14px 0"><div class="qCard" onclick="openDeegiLink()"><span>🔗</span><div><b>DeegiZLink</b><small>Resource & File</small></div></div><div class="qCard" onclick="openLibrary()"><span>📚</span><div><b>Library</b><small>Buku & Materi</small></div></div><div class="qCard" onclick="openGallery()"><span>🖼️</span><div><b>Gallery Anda</b><small>Foto Kamu</small></div></div><div class="qCard" onclick="openProgres()"><span>📈</span><div><b>Progres Belajar</b><small>Roadmap & Streak</small></div></div><div class="qCard" onclick="openCatatan()"><span>📝</span><div><b>Catatan</b><small>Simpan & Edit</small></div></div><div class="qCard" onclick="openMemberList()"><span>👥</span><div><b>Member</b><small id="memberCountHome">Memuat...</small></div></div></div>
-<div id="adminBar" class="card" style="margin-bottom:14px"><b>🛠️ Panel Admin - Hanya Admin Bisa Edit & Tambah</b><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px"><button class="btnSmall" style="background:var(--accent);color:#fff" onclick="openAddModule()">+ Tambah Modul</button><button class="btnSmall" style="background:#0ea5e9;color:#fff" onclick="openAddLink()">+ Tambah DeegiZLink</button><button class="btnSmall" style="background:#059669;color:#fff" onclick="openAddProgres()">+ Tambah Progres</button><button class="btnSmall" style="background:#7c3aed;color:#fff" onclick="openMemberList()">👥 Lihat Member</button></div></div>
-<div><h3>Modul Rekomendasi Utama <span class="badge">MULAI DARI SINI</span></h3></div><div id="modGrid"><p>Memuat modul dari Firebase...</p></div>
-</main></div></div>
 
-<div class="modal" id="linkModal"><div class="modalBox"><h3>🔗 DeegiZLink</h3><div id="linkList"></div><button class="btnGhost" onclick="closeModal('linkModal')">Tutup</button></div></div>
-<div class="modal" id="addLinkModal"><div class="modalBox"><h3>+ Tambah DeegiZLink (Admin)</h3><input id="linkJudul" placeholder="Judul Link"><input id="linkUrl" placeholder="https://..."><button class="btnMain" onclick="saveLink()">Simpan Link</button><button class="btnGhost" onclick="closeModal('addLinkModal')">Batal</button></div></div>
-<div class="modal" id="libraryModal"><div class="modalBox"><h3>📚 DeegiZ Library</h3><div id="libList"></div><input id="libJudul" placeholder="Judul Buku / Materi"><input id="libUrl" placeholder="Link Drive / PDF"><button class="btnMain" onclick="saveLibrary()">+ Tambah ke Library</button><button class="btnGhost" onclick="closeModal('libraryModal')">Tutup</button></div></div>
-<div class="modal" id="galleryModal"><div class="modalBox"><h3>🖼️ Gallery Anda</h3><div class="gallery" id="galGrid"></div><input id="galUrl" placeholder="Link foto (https://...)"><button class="btnMain" onclick="saveGallery()">+ Tambah Foto</button><button class="btnGhost" onclick="closeModal('galleryModal')">Tutup</button></div></div>
-<div class="modal" id="progresModal"><div class="modalBox"><h3>📈 Progres Belajar</h3><p id="progresText"></p><div id="progresList"></div><button class="btnMain" onclick="lanjutBelajar()">▶ Lanjutkan Belajar</button><button class="btnGhost" onclick="closeModal('progresModal')">Tutup</button></div></div>
-<div class="modal" id="addProgresModal"><div class="modalBox"><h3>+ Tambah Progres (Admin)</h3><input id="progJudul" placeholder="Judul Progres"><input id="progPct" type="number" placeholder="Persen 0-100"><button class="btnMain" onclick="saveProgres()">Simpan</button><button class="btnGhost" onclick="closeModal('addProgresModal')">Batal</button></div></div>
-<div class="modal" id="addModuleModal"><div class="modalBox"><h3>+ Tambah Modul (Admin)</h3><input id="modTitle" placeholder="Judul Modul"><input id="modDesc" placeholder="Deskripsi"><input id="modImg" placeholder="Link Gambar"><button class="btnMain" onclick="saveModule()">Simpan Modul</button><button class="btnGhost" onclick="closeModal('addModuleModal')">Batal</button></div></div>
-<div class="modal" id="catatanModal"><div class="modalBox"><h3>📝 Catatan Saya</h3><div id="catList"></div><textarea id="catText" placeholder="Tulis catatan baru..."></textarea><button class="btnMain" onclick="saveCatatan()">💾 Simpan Catatan</button><button class="btnGhost" onclick="closeModal('catatanModal')">Tutup</button></div></div>
-<div class="modal" id="memberModal"><div class="modalBox"><h3 id="memberTitle">👥 Daftar Member</h3><p id="memberCount"></p><input id="cariMember" placeholder="Cari username..." oninput="openMemberList()"><div id="memberList"></div><button class="btnGhost" onclick="closeModal('memberModal')">Tutup</button></div></div>
-<div class="modal" id="approvalModal"><div class="modalBox"><h3>✅ Persetujuan Pendaftar</h3><div id="approvalList"></div><button class="btnGhost" onclick="closeModal('approvalModal')">Tutup</button></div></div>
-<div class="modal" id="passModal"><div class="modalBox"><h3>🔑 Ganti Kata Sandi</h3><input id="newPass" type="password" placeholder="Sandi Baru (min 6)"><button class="btnMain" onclick="changePass()">Simpan Sandi Baru</button><button class="btnGhost" onclick="closeModal('passModal')">Batal</button></div></div>
-<div class="modal" id="kopiModal"><div class="modalBox" style="text-align:center"><div style="font-size:32px">☕</div><h3>Uang Kopi Buat DeegiZ</h3><img src="qris-deegiz.jpg" style="width:100%;max-width:260px;border-radius:14px" onerror="this.style.display='none'"><button class="btnMain" onclick="window.open('https://wa.me/6281234567890?text=Halo%20Admin','_blank')">Kirim Bukti ke WhatsApp →</button><button class="btnGhost" onclick="closeModal('kopiModal')">Tutup</button></div></div>
+<!-- LOGIN / DAFTAR -->
+<div id="pageLogin" class="hidden">
+  <div class="lock"><div class="lock-box">
+    <div class="center" style="padding:0"><div style="font-size:44px">🔐</div><h2>DeegitaliZ Login</h2><p class="note">Admin & Member yang diijinkan saja.</p></div>
+    <div class="flex"><button class="btn2" id="tabL" style="background:#00E676;color:#000" onclick="tabAuth('login')">Login</button><button class="btn2" id="tabD" onclick="tabAuth('daftar')">Daftar</button></div>
+    <div id="authLogin">
+      <input id="loginEmail" placeholder="Email">
+      <input id="loginPass" type="password" placeholder="Password">
+      <button class="btn" onclick="doLogin()">MASUK →</button>
+    </div>
+    <div id="authDaftar" class="hidden">
+      <input id="regNama" placeholder="Nama Lengkap">
+      <input id="regUser" placeholder="Username (tanpa spasi)">
+      <input id="regEmail" placeholder="Email">
+      <input id="regPass" type="password" placeholder="Buat Password (min 6)">
+      <input id="regKode" placeholder="Kode Undangan Dari Admin (Wajib)">
+      <button class="btn" onclick="doDaftar()">DAFTAR JADI MEMBER ✅</button>
+    </div>
+    <p id="authMsg" style="font-size:13px;color:#f87171"></p>
+    <button class="btn2" onclick="showHome()" style="width:100%">← Kembali</button>
+  </div></div>
+</div>
+
+<!-- APP -->
+<div id="pageApp" class="hidden">
+  <div class="top"><div class="logo">Deegitali<span>Z</span> <span id="roleBadge" style="font-size:11px;background:#00E676;color:#000;padding:3px 7px;border-radius:20px">MEMBER</span></div><div><span id="helloUser" style="font-size:13px"></span> <button class="btn2" onclick="logout()">Keluar</button></div></div>
+  <div class="nav">
+    <button id="nHome" class="active" onclick="openMenu('home')">🏠 Home</button>
+    <button id="nModul" onclick="openMenu('modul')">📚 Modul</button>
+    <button id="nPrompt" onclick="openMenu('prompt')">🤖 Prompt</button>
+    <button id="nBuilder" onclick="openMenu('builder')">⚡ Bikin Web App</button>
+    <button id="nTesti" onclick="openMenu('testi')">⭐ Testimoni</button>
+    <button id="nAdmin" class="hidden" onclick="openMenu('admin')">🛡️ Admin</button>
+  </div>
+
+  <div id="menu-home"><div class="card"><h2>Halo, <span id="helloName">Member</span> 👋</h2><p style="color:#cbd5e1">Roadmap kamu:</p><p><b>1.</b> Tonton Modul 1<br><b>2.</b> Bikin Web App pertama di menu Bikin Web App<br><b>3.</b> Ambil Prompt, jual lagi<br><b>4.</b> Share testimoni kamu</p><button class="btn" onclick="openMenu('modul')">MULAI BELAJAR →</button></div><div class="card"><h3>📢 Pengumuman Admin</h3><p id="pengumumanText">Selamat datang di DeegitaliZ! Kelas baru sudah rilis di Modul.</p></div></div>
+
+  <div id="menu-modul" class="hidden"><div class="card"><h3>📚 Katalog Pembelajaran</h3><input id="cariModul" placeholder="🔍 Cari modul..." oninput="renderModul()"><div id="listModul"></div></div><div class="card hidden" id="boxTambahModul"><h3>➕ Tambah Modul (Admin)</h3><input id="judulModul" placeholder="Judul Modul"><input id="linkVideo" placeholder="Link YouTube Embed: https://www.youtube.com/embed/ID"><textarea id="descModul" placeholder="Deskripsi"></textarea><select id="katModul"><option>Pemula</option><option>Gemini AI</option><option>Antigravity</option><option>Jualan Prompt</option></select><button class="btn" onclick="tambahModul()">+ Tambah Modul</button></div></div>
+
+  <div id="menu-prompt" class="hidden"><div class="card"><h3>🤖 Prompt AI Siap Jual</h3><div id="listPrompt"></div></div><div class="card hidden" id="boxTambahPrompt"><h3>➕ Tambah Prompt (Admin)</h3><input id="judulPrompt" placeholder="Judul Prompt"><textarea id="isiPrompt" placeholder="Isi prompt..."></textarea><input id="hargaPrompt" type="number" placeholder="Harga, contoh 29000"><button class="btn" onclick="tambahPrompt()">+ Simpan Prompt</button></div></div>
+
+  <div id="menu-builder" class="hidden"><div class="card"><h3>⚡ Bikin Web App Pakai AI</h3><input id="namaApp" placeholder="Nama Aplikasi, contoh: Kasir Warung"><select id="tipeApp"><option>Kasir / Catat Uang</option><option>Katalog Jualan</option><option>Undangan Digital</option><option>Kuis / Game</option><option>Website Jualan</option></select><textarea id="deskApp" placeholder="Jelasin app mau kayak gimana..."></textarea><button class="btn3" onclick="buatPromptBuilder()">1. BUATKAN PROMPT UNTUK ANTIGRAVITY / GEMINI</button><div id="hasilPromptBuilder"></div><button class="btn" onclick="downloadApp()" style="margin-top:10px">2. DOWNLOAD JADI FILE APLIKASI (.html) 📥</button><div id="hasilApp"></div></div></div>
+
+  <div id="menu-testi" class="hidden"><div class="card"><h3>⭐ Testimoni Member</h3><div id="listTesti"></div></div><div class="card"><h3>✍️ Tulis Testimoni</h3><input id="namaTesti" placeholder="Nama Kamu"><textarea id="isiTesti" placeholder="Cerita pengalaman kamu..."></textarea><button class="btn" onclick="tambahTesti()">Kirim Testimoni ⭐</button></div></div>
+
+  <div id="menu-admin" class="hidden"><div class="card"><h3>🛡️ Admin Panel</h3>
+    <h4>🔑 Kode Undangan</h4><div id="kodeList"></div><input id="kodeBaru" placeholder="Kode Baru, contoh DEEGI-VIP"><button class="btn3" onclick="tambahKode()">+ Buat Kode Baru</button>
+    <hr><h4>👥 Member Menunggu Persetujuan (<span id="jmlPending">0</span>)</h4><div id="listPending"></div>
+    <hr><h4>👥 Semua Member (<span id="jmlMember">0</span>)</h4><div id="listMember"></div>
+    <hr><h4>📢 Pengumuman</h4><input id="pengumumanBaru" placeholder="Tulis pengumuman..."><button class="btn" onclick="gantiPengumuman()">Simpan Pengumuman</button>
+  </div></div>
+</div>
 
 <script type="module">
-import {initializeApp} from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js';
-import {getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, signOut, onAuthStateChanged, updatePassword} from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js';
-import {getFirestore, doc, setDoc, getDoc, getDocs, collection, addDoc, deleteDoc, updateDoc, query, where, onSnapshot} from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js';
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import { getFirestore, doc, setDoc, getDoc, getDocs, collection, addDoc, updateDoc, deleteDoc, query, where, orderBy } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
-// ===== GANTI DISINI PAKAI CONFIG KAMU =====
+// === GANTI DENGAN CONFIG KAMU YANG BENAR ===
 const firebaseConfig = {
-  apiKey: "AIzaSyDgPPq9qX6CVG04Y7HH3wjFM-HTYboL30",
-  authDomain: "deegitaliz.firebaseapp.com",
-  projectId: "deegitaliz",
-  storageBucket: "deegitaliz.firebasestorage.app",
-  messagingSenderId: "271579480378",
-  appId: "1:271579480378:web:1d60ed2b82a03dfd0a5003",
-  measurementId: "G-00NY0L2LCH"
+  apiKey: "GANTI_APIKEY_KAMU",
+  authDomain: "GANTI_PROJECT.firebaseapp.com",
+  projectId: "GANTI_PROJECT_ID",
+  storageBucket: "GANTI_PROJECT.appspot.com",
+  messagingSenderId: "GANTI",
+  appId: "GANTI"
 };
-// ==========================================
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getFirestore(app);
 
-const app=initializeApp(firebaseConfig);
-const auth=getAuth(app);
-const db=getFirestore(app);
-let currentUser=null, currentUid=null, modules=[];
-let toEmail=u=>u.toLowerCase().trim()+'@deegiz.id';
+let currentUserData = null;
+let modulList = [], promptList = [], testiList = [];
 
-window.showReg=()=>{document.getElementById('loginForm').classList.add('hidden');document.getElementById('regForm').classList.remove('hidden')}
-window.showLogin=()=>{document.getElementById('regForm').classList.add('hidden');document.getElementById('loginForm').classList.remove('hidden')}
-window.doRegister=async()=>{
-  let n=document.getElementById('rName').value.trim(), u=document.getElementById('rUser').value.trim().toLowerCase(), p=document.getElementById('rPass').value;
-  if(!n||!u||p.length<6){alert('Lengkapi data! Sandi min 6');return}
+window.showLogin = () => { document.getElementById('pagePublic').classList.add('hidden'); document.getElementById('pageLogin').classList.remove('hidden'); }
+window.showHome = () => { document.getElementById('pageLogin').classList.add('hidden'); document.getElementById('pagePublic').classList.remove('hidden'); }
+window.tabAuth = (t) => {
+  document.getElementById('authLogin').classList.toggle('hidden', t!=='login');
+  document.getElementById('authDaftar').classList.toggle('hidden', t!=='daftar');
+  document.getElementById('tabL').style.background = t==='login'?'#00E676':'#1e293b';
+  document.getElementById('tabD').style.background = t==='daftar'?'#00E676':'#1e293b';
+}
+window.mintaAkses = () => { window.open('https://wa.me/6281234567890?text='+encodeURIComponent('Halo Admin DeegitaliZ, saya mau minta Kode Undangan.'),'_blank'); }
+
+window.doDaftar = async () => {
+  const nama = document.getElementById('regNama').value.trim();
+  const username = document.getElementById('regUser').value.trim().toLowerCase();
+  const email = document.getElementById('regEmail').value.trim();
+  const pass = document.getElementById('regPass').value;
+  const kode = document.getElementById('regKode').value.trim().toUpperCase();
+  const msg = document.getElementById('authMsg');
+  if(!nama||!username||!email||!pass||!kode) return msg.innerText='Isi semua kolom dulu!';
+  if(pass.length<6) return msg.innerText='Password minimal 6 karakter!';
   try{
-    let cred=await createUserWithEmailAndPassword(auth, toEmail(u), p);
-    await setDoc(doc(db,'users',cred.user.uid),{name:n, username:u, role:'Member', approved:false, createdAt:new Date().toLocaleString('id-ID')});
-    await signOut(auth);
-    alert('✅ Pendaftaran terkirim! Tunggu Admin menyetujui.');
-    showLogin();
-  }catch(e){alert('Gagal daftar: '+e.message)}
-};
-window.doLogin=async()=>{
-  let u=document.getElementById('lUser').value.trim().toLowerCase(), p=document.getElementById('lPass').value;
+    // 1. Cek kode undangan
+    const inviteSnap = await getDoc(doc(db,'invites',kode));
+    if(!inviteSnap.exists() || inviteSnap.data().active!==true) return msg.innerText='⛔ Kode Undangan SALAH / Sudah Tidak Aktif. Minta kode baru ke Admin!';
+    // 2. Cek username sudah dipakai?
+    const q = query(collection(db,'users'), where('username','==',username));
+    const cek = await getDocs(q);
+    if(!cek.empty) return msg.innerText='Username sudah dipakai, ganti yang lain!';
+    // 3. Buat akun di Auth
+    const cred = await createUserWithEmailAndPassword(auth, email, pass);
+    // 4. Simpan data di Firestore, approved = false
+    await setDoc(doc(db,'users',cred.user.uid), { nama, username, email, role:'member', approved:false, createdAt:new Date() });
+    // 5. Tambah usedCount kode
+    await updateDoc(doc(db,'invites',kode), { usedCount: (inviteSnap.data().usedCount||0)+1 });
+    msg.style.color='#00E676'; msg.innerText='✅ Berhasil Daftar! Tunggu Admin approve ya, baru bisa login. Hubungi Admin via WA.';
+  }catch(e){ msg.innerText='Gagal: '+e.message; }
+}
+
+window.doLogin = async () => {
+  const email = document.getElementById('loginEmail').value.trim();
+  const pass = document.getElementById('loginPass').value;
+  const msg = document.getElementById('authMsg');
   try{
-    let cred=await signInWithEmailAndPassword(auth, toEmail(u), p);
-    let snap=await getDoc(doc(db,'users',cred.user.uid));
-    if(!snap.exists()){alert('Data user tidak ditemukan di Firestore!');return}
-    let data=snap.data();
-    if(!data.approved){await signOut(auth); alert('⏳ Akun kamu masih menunggu persetujuan Admin.'); return}
-    currentUser=data; currentUid=cred.user.uid; enterApp();
-  }catch(e){alert('❌ Login gagal: Username / Sandi salah atau belum disetujui.')}
-};
-window.doLogout=async()=>{await signOut(auth); location.reload()};
-function enterApp(){
-  document.getElementById('authPage').classList.add('hidden'); document.getElementById('appPage').classList.remove('hidden');
-  document.getElementById('sideName').textContent=currentUser.name; document.getElementById('sideRole').textContent=currentUser.role;
-  document.getElementById('avatarLetter').textContent=currentUser.name.charAt(0).toUpperCase();
-  document.getElementById('helloUser').textContent='Halo, '+currentUser.name;
-  let isAdmin=currentUser.role==='Admin';
-  document.getElementById('adminBar').style.display=isAdmin?'block':'none';
-  document.getElementById('navApproval').style.display=isAdmin?'flex':'none';
-  listenModules(); listenMembers(); listenPending();
-  let th=localStorage.getItem('dz_theme')||'ungu'; setTheme(th);
+    const cred = await signInWithEmailAndPassword(auth, email, pass);
+    const snap = await getDoc(doc(db,'users',cred.user.uid));
+    if(!snap.exists()){ await signOut(auth); return msg.innerText='Akun belum lengkap, hubungi Admin.'; }
+    if(snap.data().approved!==true && snap.data().role!=='admin'){ await signOut(auth); return msg.innerText='⏳ Akun kamu belum disetujui Admin. Tunggu ya, hubungi Admin via WA.'; }
+    // Login berhasil, onAuthStateChanged yang akan tampilkan app
+  }catch(e){ msg.innerText='⛔ Login gagal: '+e.message; }
 }
-window.setNav=(el)=>{document.querySelectorAll('.navItem').forEach(n=>n.classList.remove('active')); el.classList.add('active')}
-window.toggleThemePanel=()=>{let p=document.getElementById('themePanel'); p.style.display=p.style.display==='none'?'block':'none'}
-window.setTheme=(n)=>{let map={ungu:['#eef2ff','#fff','#0f172a','#4f46e5','#7c3aed'],biru:['#eff6ff','#fff','#0f172a','#0ea5e9','#2563eb'],hijau:['#f0fdf4','#fff','#0f172a','#059669','#10b981'],orange:['#fff7ed','#fff','#0f172a','#ea580c','#f97316'],pink:['#fdf2f8','#fff','#0f172a','#db2777','#ec4899'],tosca:['#ecfeff','#fff','#0f172a','#0891b2','#06b6d4']};let t=map[n]||map.ungu;document.documentElement.style.setProperty('--bg',t[0]);document.documentElement.style.setProperty('--card',t[1]);document.documentElement.style.setProperty('--text',t[2]);document.documentElement.style.setProperty('--accent',t[3]);document.documentElement.style.setProperty('--accent2',t[4]);localStorage.setItem('dz_theme',n);let p=document.getElementById('themePanel'); if(p)p.style.display='none'}
-// Modules - Realtime
-function listenModules(){
-  onSnapshot(collection(db,'modules'), (snap)=>{
-    modules=snap.docs.map(d=>({id:d.id, ...d.data()}));
-    if(modules.length===0 && currentUser.role==='Admin'){
-      // Seed awal sekali
-      addDoc(collection(db,'modules'),{title:'MODUL 01 : Fondasi & Mindset Belajar',desc:'Dasar belajar, mindset, dan cara belajar cepat.',pct:100,count:'5 Video • 2 File',progress:'5/5 Selesai',img:'https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=400'});
-      addDoc(collection(db,'modules'),{title:'MODUL 02 : Niche & Riset Ide',desc:'Riset ide konten & niche yang cuan.',pct:60,count:'4 Video • 1 File',progress:'3/5 Selesai',img:'https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=400'});
-    }
-    renderModules();
-  });
-}
-function renderModules(){
-  let g=document.getElementById('modGrid');
-  g.innerHTML=modules.length?modules.map(m=>`<div class="mod"><img src="${m.img||'https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=400'}"><div style="flex:1"><b>${m.title}</b><div style="font-size:13px;color:var(--muted)">${m.desc}</div><div style="font-size:12px;margin:6px 0">${m.progress} • ${m.count}</div><div class="progress"><i style="width:${m.pct}%"></i></div></div><div style="display:flex;flex-direction:column;gap:6px"><button class="btnSmall" style="background:var(--accent);color:#fff" onclick="openProgres()">Masuk Progres →</button>${currentUser.role==='Admin'?`<button class="btnSmall" style="background:#fef3c7" onclick="editModule('${m.id}','${m.title}',${m.pct})">✏️ Edit</button><button class="btnSmall" style="background:#fee2e2" onclick="delModule('${m.id}')">🗑️</button>`:''}</div></div>`).join(''):'<p>Belum ada modul.</p>';
-}
-window.openAddModule=()=>{if(currentUser.role!=='Admin'){alert('Hanya Admin!');return} document.getElementById('addModuleModal').classList.add('open')}
-window.saveModule=async()=>{let t=document.getElementById('modTitle').value.trim(),d=document.getElementById('modDesc').value.trim(),img=document.getElementById('modImg').value.trim(); if(!t){alert('Judul wajib!');return} await addDoc(collection(db,'modules'),{title:t,desc:d||'Modul baru',pct:0,count:'0 Video',progress:'0/0 Selesai',img:img}); closeModal('addModuleModal')}
-window.editModule=async(id,oldTitle,oldPct)=>{let nt=prompt('Edit Judul:',oldTitle); if(nt===null)return; let np=prompt('Edit Progres 0-100:',oldPct); await updateDoc(doc(db,'modules',id),{title:nt, pct:parseInt(np)||0})}
-window.delModule=async(id)=>{if(!confirm('Hapus modul?'))return; await deleteDoc(doc(db,'modules',id))}
-// Links
-window.openDeegiLink=async()=>{let snap=await getDocs(collection(db,'links')); let links=snap.docs.map(d=>({id:d.id,...d.data()})); document.getElementById('linkList').innerHTML=links.length?links.map(x=>`<div style="display:flex;gap:8px;background:#f8fafc;padding:12px;border-radius:12px;margin-bottom:8px"><div style="flex:1"><b>${x.judul}</b><div style="font-size:12px;color:#64748b;word-break:break-all">${x.url}</div></div><button class="btnSmall" style="background:#059669;color:#fff" onclick="window.open('${x.url}','_blank')">Buka →</button>${currentUser.role==='Admin'?`<button class="btnSmall" style="background:#fee2e2" onclick="delLink('${x.id}')">🗑️</button>`:''}</div>`).join(''):'<p>Belum ada link. Admin bisa tambah.</p>'; document.getElementById('linkModal').classList.add('open')}
-window.openAddLink=()=>{if(currentUser.role!=='Admin'){alert('Hanya Admin!');return} document.getElementById('addLinkModal').classList.add('open')}
-window.saveLink=async()=>{let j=document.getElementById('linkJudul').value.trim(), u=document.getElementById('linkUrl').value.trim(); if(!j||!u){alert('Isi judul & link!');return} if(!u.startsWith('http'))u='https://'+u; await addDoc(collection(db,'links'),{judul:j,url:u}); closeModal('addLinkModal'); alert('✅ Link ditambah!')}
-window.delLink=async(id)=>{if(!confirm('Hapus link?'))return; await deleteDoc(doc(db,'links',id)); openDeegiLink()}
-// Library
-window.openLibrary=async()=>{let snap=await getDocs(collection(db,'library')); let a=snap.docs.map(d=>({id:d.id,...d.data()})); document.getElementById('libList').innerHTML=a.length?a.map(x=>`<div style="display:flex;gap:8px;background:#f8fafc;padding:12px;border-radius:12px;margin-bottom:8px"><div style="flex:1"><b>📚 ${x.judul}</b><div style="font-size:12px;color:#64748b">Oleh: @${x.by} • ${x.url}</div></div><button class="btnSmall" style="background:#059669;color:#fff" onclick="window.open('${x.url}','_blank')">Buka</button><button class="btnSmall" style="background:#fee2e2" onclick="delLib('${x.id}','${x.by}')">🗑️</button></div>`).join(''):'<p>Library masih kosong.</p>'; document.getElementById('libraryModal').classList.add('open')}
-window.saveLibrary=async()=>{let j=document.getElementById('libJudul').value.trim(), u=document.getElementById('libUrl').value.trim(); if(!j||!u){alert('Isi judul & link!');return} if(!u.startsWith('http'))u='https://'+u; await addDoc(collection(db,'library'),{judul:j,url:u,by:currentUser.username}); document.getElementById('libJudul').value=''; document.getElementById('libUrl').value=''; openLibrary()}
-window.delLib=async(id,by)=>{if(by!==currentUser.username&&currentUser.role!=='Admin'){alert('Hanya pemilik / Admin!');return} if(!confirm('Hapus?'))return; await deleteDoc(doc(db,'library',id)); openLibrary()}
-// Gallery - per user
-window.openGallery=async()=>{let q=query(collection(db,'gallery'), where('owner','==',currentUser.username)); let snap=await getDocs(q); let a=snap.docs.map(d=>({id:d.id,...d.data()})); document.getElementById('galGrid').innerHTML=a.length?a.map(x=>`<div style="position:relative"><img src="${x.url}"><button onclick="delGal('${x.id}')" style="position:absolute;top:4px;right:4px;background:#fee2e2;border-radius:50%;width:24px;height:24px">×</button></div>`).join(''):'<p>Belum ada foto.</p>'; document.getElementById('galleryModal').classList.add('open')}
-window.saveGallery=async()=>{let u=document.getElementById('galUrl').value.trim(); if(!u){alert('Isi link foto!');return} await addDoc(collection(db,'gallery'),{url:u, owner:currentUser.username}); document.getElementById('galUrl').value=''; openGallery()}
-window.delGal=async(id)=>{if(!confirm('Hapus foto?'))return; await deleteDoc(doc(db,'gallery',id)); openGallery()}
-// Progres
-window.openProgres=()=>{let avg=modules.length?Math.round(modules.reduce((s,m)=>s+m.pct,0)/modules.length):0; document.getElementById('progresText').textContent=`Halo ${currentUser.name}! Total progres ${avg}%.`; document.getElementById('progresList').innerHTML=modules.map(m=>`<div style="background:#f8fafc;padding:12px;border-radius:12px;margin-bottom:8px"><div style="display:flex;justify-content:space-between"><b>${m.title}</b><b>${m.pct}%</b></div><div class="progress" style="margin-top:8px"><i style="width:${m.pct}%"></i></div><div style="font-size:12px;color:#64748b">${m.progress}</div></div>`).join(''); document.getElementById('progresModal').classList.add('open')}
-window.openAddProgres=()=>{if(currentUser.role!=='Admin'){alert('Hanya Admin!');return} document.getElementById('addProgresModal').classList.add('open')}
-window.saveProgres=async()=>{let j=document.getElementById('progJudul').value.trim(), p=parseInt(document.getElementById('progPct').value)||0; if(!j){alert('Isi judul!');return} await addDoc(collection(db,'modules'),{title:j,desc:'Progres baru dari Admin',pct:p,count:'-',progress:p+'% Selesai',img:''}); closeModal('addProgresModal')}
-window.lanjutBelajar=()=>{closeModal('progresModal'); document.getElementById('modGrid').scrollIntoView({behavior:'smooth'})}
-// Catatan - per user
-window.openCatatan=async()=>{let q=query(collection(db,'catatan'), where('owner','==',currentUser.username)); let snap=await getDocs(q); let a=snap.docs.map(d=>({id:d.id,...d.data()})); document.getElementById('catList').innerHTML=a.length?a.map(x=>`<div style="background:#f8fafc;padding:12px;border-radius:12px;margin-bottom:8px"><b>${x.time}</b><div>${x.text}</div><div style="margin-top:8px"><button class="btnSmall" style="background:#fef3c7" onclick="editCat('${x.id}','${x.text}')">✏️ Edit</button> <button class="btnSmall" style="background:#fee2e2" onclick="delCat('${x.id}')">🗑️</button></div></div>`).join(''):'<p>Belum ada catatan.</p>'; document.getElementById('catatanModal').classList.add('open')}
-window.saveCatatan=async()=>{let t=document.getElementById('catText').value.trim(); if(!t){alert('Tulis dulu!');return} await addDoc(collection(db,'catatan'),{text:t, time:new Date().toLocaleString('id-ID'), owner:currentUser.username}); document.getElementById('catText').value=''; openCatatan()}
-window.editCat=async(id,oldText)=>{let nt=prompt('Edit catatan:',oldText); if(nt===null)return; await updateDoc(doc(db,'catatan',id),{text:nt}); openCatatan()}
-window.delCat=async(id)=>{if(!confirm('Hapus catatan?'))return; await deleteDoc(doc(db,'catatan',id)); openCatatan()}
-// Member - Realtime
-function listenMembers(){
-  onSnapshot(collection(db,'users'), (snap)=>{
-    let users=snap.docs.map(d=>d.data()).filter(u=>u.approved);
-    document.getElementById('memberCountHome').textContent=users.length+' Orang Terdaftar';
-    document.getElementById('memberCountSide').textContent=users.length;
-  });
-}
-window.openMemberList=async()=>{
-  let isAdmin=currentUser.role==='Admin';
-  let cari=document.getElementById('cariMember')?document.getElementById('cariMember').value.toLowerCase():'';
-  let snap=await getDocs(collection(db,'users'));
-  let users=snap.docs.map(d=>d.data()).filter(u=>u.approved);
-  if(cari) users=users.filter(u=>(u.name+u.username).toLowerCase().includes(cari));
-  document.getElementById('memberTitle').textContent=isAdmin?'👥 Daftar Member - Admin':'👥 Daftar Member';
-  document.getElementById('memberCount').textContent='Total Member: '+snap.docs.filter(d=>d.data().approved).length+' orang • Menampilkan: '+users.length;
-  document.getElementById('memberList').innerHTML=users.map(u=>{
-    if(isAdmin) return `<div style="display:flex;gap:10px;align-items:center;background:#f8fafc;padding:12px;border-radius:12px;margin-bottom:8px"><div style="width:40px;height:40px;border-radius:50%;background:${u.role==='Admin'?'#dc2626':'#059669'};color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800">${u.name.charAt(0).toUpperCase()}</div><div style="flex:1"><b>${u.name} ${u.role==='Admin'?'👑':''}</b><div style="font-size:12px;color:#64748b">@${u.username} • ${u.role}</div></div></div>`;
-    else return `<div style="display:flex;gap:10px;align-items:center;background:#f8fafc;padding:12px;border-radius:12px;margin-bottom:8px"><div style="width:40px;height:40px;border-radius:50%;background:#059669;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800">@</div><div style="flex:1"><b>@${u.username}</b><div style="font-size:12px;color:#64748b">${u.role}</div></div></div>`;
-  }).join('');
-  document.getElementById('memberModal').classList.add('open');
-};
-function listenPending(){
-  onSnapshot(query(collection(db,'users'), where('approved','==',false)), (snap)=>{
-    document.getElementById('pendingBadge').textContent=snap.size;
-  });
-}
-window.openApproval=async()=>{
-  if(currentUser.role!=='Admin'){alert('Hanya Admin!');return}
-  let q=query(collection(db,'users'), where('approved','==',false));
-  let snap=await getDocs(q);
-  let list=snap.docs.map(d=>({id:d.id, ...d.data()}));
-  document.getElementById('approvalList').innerHTML=list.length?list.map(u=>`<div style="background:#fef9c3;padding:12px;border-radius:12px;margin-bottom:8px"><b>${u.name} (@${u.username})</b><div style="font-size:12px;color:#64748b">${u.createdAt||''}</div><div style="margin-top:8px"><button class="btnSmall" style="background:#059669;color:#fff" onclick="approveUser('${u.id}')">✅ Setujui</button> <button class="btnSmall" style="background:#fee2e2" onclick="rejectUser('${u.id}')">❌ Tolak</button></div></div>`).join(''):'<p>Tidak ada pendaftar baru.</p>';
-  document.getElementById('approvalModal').classList.add('open');
-};
-window.approveUser=async(id)=>{await updateDoc(doc(db,'users',id),{approved:true}); openApproval(); alert('✅ Disetujui!')};
-window.rejectUser=async(id)=>{if(!confirm('Tolak pendaftar ini?'))return; await deleteDoc(doc(db,'users',id)); openApproval()};
-window.openChangePass=()=>{document.getElementById('passModal').classList.add('open')}
-window.changePass=async()=>{let n=document.getElementById('newPass').value; if(n.length<6){alert('Sandi baru min 6!');return} await updatePassword(auth.currentUser, n); closeModal('passModal'); alert('✅ Sandi berhasil diubah!')}
-window.openUangKopi=()=>{document.getElementById('kopiModal').classList.add('open')}
-window.closeModal=(id)=>{document.getElementById(id).classList.remove('open')}
-// Auto-login
-onAuthStateChanged(auth, async(user)=>{
-  document.getElementById('statusFirebase').textContent='● Terhubung ke Firebase ✅';
-  if(user){
-    let snap=await getDoc(doc(db,'users',user.uid));
-    if(snap.exists() && snap.data().approved){ currentUser=snap.data(); currentUid=user.uid; enterApp(); }
-  }
+
+window.logout = async () => { await signOut(auth); location.reload(); }
+
+onAuthStateChanged(auth, async (user)=>{
+  if(!user){ return; }
+  const snap = await getDoc(doc(db,'users',user.uid));
+  if(!snap.exists()) return;
+  currentUserData = { uid:user.uid, ...snap.data() };
+  if(currentUserData.approved!==true && currentUserData.role!=='admin'){ await signOut(auth); return; }
+  document.getElementById('pagePublic').classList.add('hidden');
+  document.getElementById('pageLogin').classList.add('hidden');
+  document.getElementById('pageApp').classList.remove('hidden');
+  document.getElementById('helloUser').innerText = currentUserData.nama;
+  document.getElementById('helloName').innerText = currentUserData.nama;
+  document.getElementById('roleBadge').innerText = currentUserData.role.toUpperCase();
+  const isAdmin = currentUserData.role==='admin';
+  document.getElementById('nAdmin').classList.toggle('hidden', !isAdmin);
+  document.getElementById('boxTambahModul').classList.toggle('hidden', !isAdmin);
+  document.getElementById('boxTambahPrompt').classList.toggle('hidden', !isAdmin);
+  loadAll(); openMenu('home');
 });
-</script></body></html>
+
+window.openMenu = (m) => {
+  ['home','modul','prompt','builder','testi','admin'].forEach(x=>document.getElementById('menu-'+x).classList.add('hidden'));
+  ['nHome','nModul','nPrompt','nBuilder','nTesti','nAdmin'].forEach(x=>document.getElementById(x)?.classList.remove('active'));
+  document.getElementById('menu-'+m).classList.remove('hidden');
+  const map={home:'nHome',modul:'nModul',prompt:'nPrompt',builder:'nBuilder',testi:'nTesti',admin:'nAdmin'};
+  document.getElementById(map[m])?.classList.add('active');
+  if(m==='admin') renderAdmin();
+}
+
+async function loadAll(){
+  const m = await getDocs(query(collection(db,'modules'), orderBy('createdAt','desc')));
+  modulList = m.docs.map(d=>({id:d.id, ...d.data()}));
+  const p = await getDocs(query(collection(db,'prompts'), orderBy('createdAt','desc')));
+  promptList = p.docs.map(d=>({id:d.id, ...d.data()}));
+  const t = await getDocs(query(collection(db,'testimonials'), orderBy('createdAt','desc')));
+  testiList = t.docs.map(d=>({id:d.id, ...d.data()}));
+  renderModul(); renderPrompt(); renderTesti();
+}
+
+window.renderModul = () => {
+  const cari = (document.getElementById('cariModul')?.value||'').toLowerCase();
+  const f = modulList.filter(x=> (x.judul||'').toLowerCase().includes(cari) || (x.kategori||'').toLowerCase().includes(cari));
+  document.getElementById('listModul').innerHTML = f.map(x=>`<div class="modul"><span class="badge">${x.kategori||'Modul'}</span> <b>${x.judul}</b><p style="color:#cbd5e1;font-size:13px">${x.deskripsi||''}</p>${x.video?`<div class="video-box"><iframe src="${x.video}" allowfullscreen></iframe></div>`:''}${currentUserData?.role==='admin'?`<button class="btn2" onclick="hapusModul('${x.id}')" style="background:#ef4444">Hapus Modul</button>`:''}</div>`).join('') || 'Belum ada modul. Admin bisa tambah dari Admin Panel.';
+}
+window.hapusModul = async (id) => { if(confirm('Hapus modul ini?')){ await deleteDoc(doc(db,'modules',id)); loadAll(); } }
+window.tambahModul = async () => {
+  const judul=document.getElementById('judulModul').value, video=document.getElementById('linkVideo').value, deskripsi=document.getElementById('descModul').value, kategori=document.getElementById('katModul').value;
+  if(!judul||!video) return alert('Isi judul & link video!');
+  await addDoc(collection(db,'modules'), {judul, video, deskripsi, kategori, createdAt:new Date()});
+  alert('Modul ditambah!'); loadAll(); openMenu('modul');
+}
+window.renderPrompt = () => {
+  document.getElementById('listPrompt').innerHTML = promptList.map(x=>`<div class="prompt-box"><b>${x.judul}</b> <span class="badge">Rp ${Number(x.harga||0).toLocaleString('id-ID')}</span>\n\n${x.isi}\n\n<button onclick="copyText(\`${(x.isi||'').replace(/`/g,'')}\`)" style="background:#00E676;border:none;padding:8px 12px;border-radius:8px;font-weight:700">Copy Prompt</button> ${currentUserData?.role==='admin'?`<button onclick="hapusPrompt('${x.id}')" style="background:#ef4444;border:none;padding:8px 12px;border-radius:8px;color:white">Hapus</button>`:''}</div>`).join('') || 'Belum ada prompt.';
+}
+window.hapusPrompt = async (id) => { if(confirm('Hapus prompt ini?')){ await deleteDoc(doc(db,'prompts',id)); loadAll(); } }
+window.tambahPrompt = async () => {
+  const judul=document.getElementById('judulPrompt').value, isi=document.getElementById('isiPrompt').value, harga=Number(document.getElementById('hargaPrompt').value||29000);
+  if(!judul||!isi) return alert('Isi judul & isi prompt!');
+  await addDoc(collection(db,'prompts'), {judul, isi, harga, createdAt:new Date()});
+  alert('Prompt ditambah!'); loadAll(); openMenu('prompt');
+}
+window.copyText = (t) => { navigator.clipboard.writeText(t); alert('Tersalin!'); }
+window.renderTesti = () => {
+  document.getElementById('listTesti').innerHTML = testiList.map(x=>`<div class="modul"><b>${x.nama}</b><p>${x.isi}</p>${currentUserData?.role==='admin'?`<button class="btn2" onclick="hapusTesti('${x.id}')" style="background:#ef4444">Hapus</button>`:''}</div>`).join('') || 'Belum ada testimoni.';
+  document.getElementById('testiPublic').innerHTML = testiList.slice(0,2).map(x=>`<p><b>${x.nama}</b><br>"${x.isi}"</p>`).join('') || 'Belum ada testimoni.';
+}
+window.hapusTesti = async (id) => { if(confirm('Hapus testimoni?')){ await deleteDoc(doc(db,'testimonials',id)); loadAll(); } }
+window.tambahTesti = async () => {
+  const nama=document.getElementById('namaTesti').value, isi=document.getElementById('isiTesti').value;
+  if(!nama||!isi) return alert('Isi nama & testimoni!');
+  await addDoc(collection(db,'testimonials'), {nama, isi, createdAt:new Date()});
+  alert('Makasih testimoninya!'); loadAll();
+}
+window.buatPromptBuilder = () => {
+  const nama=document.getElementById('namaApp').value||'Aplikasi Saya';
+  const tipe=document.getElementById('tipeApp').value;
+  const desk=document.getElementById('deskApp').value||'Aplikasi modern dan gampang dipakai di HP';
+  const prompt = `Buatkan saya web app lengkap bernama "${nama}" tipe ${tipe}.\nDeskripsi: ${desk}\nSyarat: Desain modern, responsif di HP, ada Home, Dashboard, fitur utama ${tipe}, data di LocalStorage, ada tombol tambah, hapus, edit, dalam 1 file HTML saja, tampilkan contoh data.`;
+  window._lastPrompt = prompt;
+  document.getElementById('hasilPromptBuilder').innerHTML = `<div class="prompt-box">${prompt}</div><button class="btn2" onclick="copyText(window._lastPrompt)">📋 Copy Prompt Untuk Antigravity / Gemini</button>`;
+}
+window.downloadApp = () => {
+  const nama=document.getElementById('namaApp').value||'Aplikasi Saya';
+  const tipe=document.getElementById('tipeApp').value;
+  const html = `<!DOCTYPE html><html><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${nama}</title><style>body{font-family:Arial;padding:16px;background:#0f172a;color:white}.top{background:#00E676;color:#000;padding:16px;border-radius:14px;text-align:center}input{width:100%;padding:12px;margin:8px 0;border-radius:10px;border:none}button{background:#00E676;border:none;padding:12px;width:100%;border-radius:10px;font-weight:bold}.card{background:#1e293b;padding:14px;border-radius:12px;margin-top:12px}</style></head><body><div class="top"><h2>${nama}</h2><p>${tipe} | Dibuat di DeegitaliZ</p></div><div class="card"><input id="a" placeholder="Nama Data"><input id="b" type="number" placeholder="Harga / Jumlah"><button onclick="simpan()">+ Simpan</button><div id="list"></div></div><script>let d=JSON.parse(localStorage.getItem('d')||'[]');function render(){document.getElementById('list').innerHTML=d.map((x,i)=>'<p>'+x.a+' - Rp '+x.b+' <button onclick="hapus('+i+')">Hapus</button></p>').join('')}function simpan(){let a=document.getElementById('a').value,b=document.getElementById('b').value;if(!a)return alert('Isi dulu!');d.push({a,b});localStorage.setItem('d',JSON.stringify(d));render()}function hapus(i){d.splice(i,1);localStorage.setItem('d',JSON.stringify(d));render()}render();<\/script></body></html>`;
+  const blob=new Blob([html],{type:'text/html'}); const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download=nama.replace(/[^a-z0-9]/gi,'-')+'.html'; a.click();
+  document.getElementById('hasilApp').innerHTML=`<div class="prompt-box" style="background:white;color:black">✅ <b>${nama}</b> berhasil jadi file! Buka file itu di HP mana aja.</div>`;
+}
+window.gantiPengumuman = () => { const p=document.getElementById('pengumumanBaru').value; if(p) document.getElementById('pengumumanText').innerText=p; alert('Pengumuman diganti!'); }
+
+async function renderAdmin(){
+  const all = await getDocs(collection(db,'users'));
+  const users = all.docs.map(d=>({id:d.id, ...d.data()}));
+  const pending = users.filter(u=>u.approved!==true && u.role!=='admin');
+  const members = users.filter(u=>u.role==='member' && u.approved===true);
+  document.getElementById('jmlPending').innerText = pending.length;
+  document.getElementById('jmlMember').innerText = members.length;
+  document.getElementById('listPending').innerHTML = pending.map(u=>`<div class="modul"><b>${u.nama}</b> (@${u.username})<br><small>${u.email}</small><br><button class="btn2" onclick="approveMember('${u.id}')" style="background:#00E676;color:#000;margin-top:6px">✅ Approve</button> <button class="btn2" onclick="hapusMember('${u.id}')" style="background:#ef4444">Tolak / Hapus</button></div>`).join('') || 'Tidak ada yang menunggu.';
+  document.getElementById('listMember').innerHTML = members.map(u=>`<div class="modul"><b>${u.nama}</b> (@${u.username})<br><small>${u.email}</small><br><button class="btn2" onclick="blokirMember('${u.id}')" style="background:#f59e0b;color:#000;margin-top:6px">Blokir</button> <button class="btn2" onclick="hapusMember('${u.id}')" style="background:#ef4444">Hapus</button></div>`).join('') || 'Belum ada member.';
+  const inv = await getDocs(collection(db,'invites'));
+  document.getElementById('kodeList').innerHTML = inv.docs.map(d=>{ const v=d.data(); return `<div class="modul">${v.code} - Dipakai: ${v.usedCount||0} - ${v.active?'Aktif':'Nonaktif'} <button class="btn2" onclick="hapusKode('${d.id}')" style="background:#ef4444;margin-left:6px">Hapus</button></div>` }).join('') || 'Belum ada kode.';
+}
+window.approveMember = async (id) => { await updateDoc(doc(db,'users',id), {approved:true}); alert('Member di-approve!'); renderAdmin(); }
+window.blokirMember = async (id) => { await updateDoc(doc(db,'users',id), {approved:false}); alert('Member diblokir, tidak bisa login lagi.'); renderAdmin(); }
+window.hapusMember = async (id) => { if(confirm('Hapus member ini? Dia tidak bisa login lagi.')){ await deleteDoc(doc(db,'users',id)); renderAdmin(); } }
+window.tambahKode = async () => { const k=document.getElementById('kodeBaru').value.trim().toUpperCase(); if(!k) return alert('Isi kode dulu!'); await setDoc(doc(db,'invites',k), {code:k, active:true, maxUse:100, usedCount:0}); alert('Kode dibuat: '+k); renderAdmin(); }
+window.hapusKode = async (id) => { if(confirm('Hapus kode ini?')){ await deleteDoc(doc(db,'invites',id)); renderAdmin(); } }
+
+// Load testimoni publik tanpa login
+(async()=>{
+  try{
+    const t = await getDocs(query(collection(db,'testimonials'), orderBy('createdAt','desc')));
+    const list = t.docs.map(d=>d.data());
+    document.getElementById('testiPublic').innerHTML = list.slice(0,2).map(x=>`<p><b>${x.nama}</b><br>"${x.isi}"</p>`).join('') || 'Belum ada testimoni.';
+  }catch(e){ /* belum login, biarkan kosong */ }
+})();
+</script>
+</body>
+</html>
