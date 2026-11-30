@@ -103,13 +103,15 @@ import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, si
 import { getFirestore, doc, setDoc, getDoc, getDocs, collection, addDoc, updateDoc, deleteDoc, query, where, orderBy } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
 // === GANTI DENGAN CONFIG KAMU YANG BENAR ===
+// For Firebase JS SDK v7.20.0 and later, measurementId is optional
 const firebaseConfig = {
-  apiKey: "AIza...",
-  authDomain: "deegiz-academy.firebaseapp.com",
-  projectId: "deegiz-academy",
-  storageBucket: "deegiz-academy.firebasestorage.app",
-  messagingSenderId: "...",
-  appId: "..."
+  apiKey: "AIzaSyCT64wZbzzyIL2ww-uRKbVFqKqTa4IJv_c",
+  authDomain: "deegiz-hub.firebaseapp.com",
+  projectId: "deegiz-hub",
+  storageBucket: "deegiz-hub.firebasestorage.app",
+  messagingSenderId: "644103511194",
+  appId: "1:644103511194:web:d33ea96224386635c95323",
+  measurementId: "G-DKPV99L252"
 };
 const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
