@@ -3,109 +3,54 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>DeegitaliZ - Member Privat</title>
-<style>
-*{box-sizing:border-box;font-family:Inter,Arial,sans-serif}
-body{margin:0;background:#070B14;color:white}
-.hidden{display:none!important}
-.top{padding:14px 16px;background:#111827;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:20;border-bottom:1px solid #1f2937}
-.logo{font-weight:900;font-size:20px}.logo span{color:#00E676}
-.btn{background:#00E676;color:#000;border:none;padding:13px;border-radius:12px;font-weight:800;cursor:pointer;width:100%}
-.btn2{background:#1e293b;color:white;border:none;padding:10px 14px;border-radius:10px;cursor:pointer}
-.btn3{background:#7c3aed;color:white;border:none;padding:11px;border-radius:10px;cursor:pointer;width:100%;font-weight:700}
-.card{background:#111827;border:1px solid #1f2937;border-radius:18px;padding:16px;margin:14px}
-input,textarea,select{width:100%;padding:12px;border-radius:11px;border:1px solid #334155;margin:7px 0;background:#0b1220;color:white;outline:none}
-.nav{display:flex;gap:6px;padding:12px;overflow-x:auto}
-.nav button{white-space:nowrap;padding:11px 14px;border-radius:20px;border:none;background:#1e293b;color:white;font-weight:700;cursor:pointer}
-.nav button.active{background:#00E676;color:#000}
-.modul{background:#0b1220;border-radius:14px;padding:13px;margin-bottom:11px;border:1px solid #1f2937}
-.badge{background:#00E676;color:#000;padding:4px 9px;border-radius:20px;font-size:11px;font-weight:800}
-.flex{display:flex;gap:10px}.flex>*{flex:1}
-.center{text-align:center;padding:20px}
-.lock{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px}
-.lock-box{background:#111827;border:1px solid #1f2937;padding:24px;border-radius:22px;width:100%;max-width:420px}
-.note{font-size:12px;color:#94a3b8;line-height:1.6}
-.video-box{width:100%;aspect-ratio:16/9;background:#000;border-radius:12px;overflow:hidden;margin:8px 0}
-.video-box iframe{width:100%;height:100%;border:none}
-.prompt-box{background:#0b1220;border:1px dashed #00E676;border-radius:12px;padding:12px;margin:10px 0;font-size:13px;line-height:1.6;white-space:pre-wrap}
-</style>
+<title>DEEGIZ HUB</title>
+<script src="https://cdn.tailwindcss.com"></script>
 </head>
-<body>
+<body class="bg-black text-white min-h-screen flex items-center justify-center p-4">
 
-<!-- PUBLIK -->
-<div id="pagePublic">
-  <div class="top"><div class="logo">Deegitali<span>Z</span></div><button class="btn2" onclick="showLogin()">Masuk 🔒</button></div>
-  <div class="center">
-    <span class="badge">🔥 MEMBER PRIVAT - HANYA UNDANGAN</span>
-    <h1>Belajar Bikin Web App,<br>Jual Prompt AI,<br>Cuan Dari HP.</h1>
-    <p style="color:#cbd5e1">Tanpa coding. Langsung praktek, langsung bisa jual lagi.</p>
-    <div class="card" style="text-align:left"><h3>🚀 Di Dalam Ada Apa?</h3><p>✅ Modul Belajar Video<br>✅ Bikin Web App Pakai AI<br>✅ Prompt AI Siap Jual Lagi<br>✅ Link Promot & Testimoni</p><button class="btn" onclick="showLogin()">🔒 MASUK JADI MEMBER</button><p class="note">Hanya yang punya Kode Undangan dari Admin yang bisa daftar. Minta kode via WA.</p><button class="btn2" onclick="mintaAkses()" style="width:100%">Minta Kode Via WA 📲</button></div>
-    <div class="card" style="text-align:left"><h3>⭐ Testimoni</h3><div id="testiPublic"></div></div>
-  </div>
-</div>
+<!-- LOGIN / REGISTER -->
+<div id="authBox" class="w-full max-w-md bg-zinc-900 p-6 rounded-2xl border border-zinc-800">
+  <h1 class="text-3xl font-black text-center">DEEGIZ <span class="text-yellow-400">HUB</span></h1>
+  <p class="text-center text-zinc-400 text-sm mt-1 mb-6">Member Area Premium</p>
 
-<!-- LOGIN / DAFTAR -->
-<div id="pageLogin" class="hidden">
-  <div class="lock"><div class="lock-box">
-    <div class="center" style="padding:0"><div style="font-size:44px">🔐</div><h2>DeegitaliZ Login</h2><p class="note">Admin & Member yang diijinkan saja.</p></div>
-    <div class="flex"><button class="btn2" id="tabL" style="background:#00E676;color:#000" onclick="tabAuth('login')">Login</button><button class="btn2" id="tabD" onclick="tabAuth('daftar')">Daftar</button></div>
-    <div id="authLogin">
-      <input id="loginEmail" placeholder="Email">
-      <input id="loginPass" type="password" placeholder="Password">
-      <button class="btn" onclick="doLogin()">MASUK →</button>
-    </div>
-    <div id="authDaftar" class="hidden">
-      <input id="regNama" placeholder="Nama Lengkap">
-      <input id="regUser" placeholder="Username (tanpa spasi)">
-      <input id="regEmail" placeholder="Email">
-      <input id="regPass" type="password" placeholder="Buat Password (min 6)">
-      <input id="regKode" placeholder="Kode Undangan Dari Admin (Wajib)">
-      <button class="btn" onclick="doDaftar()">DAFTAR JADI MEMBER ✅</button>
-    </div>
-    <p id="authMsg" style="font-size:13px;color:#f87171"></p>
-    <button class="btn2" onclick="showHome()" style="width:100%">← Kembali</button>
-  </div></div>
-</div>
-
-<!-- APP -->
-<div id="pageApp" class="hidden">
-  <div class="top"><div class="logo">Deegitali<span>Z</span> <span id="roleBadge" style="font-size:11px;background:#00E676;color:#000;padding:3px 7px;border-radius:20px">MEMBER</span></div><div><span id="helloUser" style="font-size:13px"></span> <button class="btn2" onclick="logout()">Keluar</button></div></div>
-  <div class="nav">
-    <button id="nHome" class="active" onclick="openMenu('home')">🏠 Home</button>
-    <button id="nModul" onclick="openMenu('modul')">📚 Modul</button>
-    <button id="nPrompt" onclick="openMenu('prompt')">🤖 Prompt</button>
-    <button id="nBuilder" onclick="openMenu('builder')">⚡ Bikin Web App</button>
-    <button id="nTesti" onclick="openMenu('testi')">⭐ Testimoni</button>
-    <button id="nAdmin" class="hidden" onclick="openMenu('admin')">🛡️ Admin</button>
+  <div class="flex bg-zinc-800 rounded-full p-1 mb-4">
+    <button id="tabLogin" onclick="switchTab('login')" class="flex-1 py-2 rounded-full bg-yellow-400 text-black font-bold">Login</button>
+    <button id="tabRegister" onclick="switchTab('register')" class="flex-1 py-2 rounded-full text-zinc-300 font-bold">Daftar</button>
   </div>
 
-  <div id="menu-home"><div class="card"><h2>Halo, <span id="helloName">Member</span> 👋</h2><p style="color:#cbd5e1">Roadmap kamu:</p><p><b>1.</b> Tonton Modul 1<br><b>2.</b> Bikin Web App pertama di menu Bikin Web App<br><b>3.</b> Ambil Prompt, jual lagi<br><b>4.</b> Share testimoni kamu</p><button class="btn" onclick="openMenu('modul')">MULAI BELAJAR →</button></div><div class="card"><h3>📢 Pengumuman Admin</h3><p id="pengumumanText">Selamat datang di DeegitaliZ! Kelas baru sudah rilis di Modul.</p></div></div>
+  <input id="email" type="email" placeholder="Email" class="w-full mb-3 p-3 rounded-xl bg-zinc-800 border border-zinc-700 outline-none">
+  <input id="password" type="password" placeholder="Password (min 6 karakter)" class="w-full mb-3 p-3 rounded-xl bg-zinc-800 border border-zinc-700 outline-none">
+  <input id="nameInput" type="text" placeholder="Nama Lengkap" class="w-full mb-3 p-3 rounded-xl bg-zinc-800 border border-zinc-700 outline-none hidden">
+  <input id="codeInput" type="text" placeholder="Kode Member : DEEGIZ-2026" class="w-full mb-4 p-3 rounded-xl bg-zinc-800 border border-zinc-700 outline-none hidden">
 
-  <div id="menu-modul" class="hidden"><div class="card"><h3>📚 Katalog Pembelajaran</h3><input id="cariModul" placeholder="🔍 Cari modul..." oninput="renderModul()"><div id="listModul"></div></div><div class="card hidden" id="boxTambahModul"><h3>➕ Tambah Modul (Admin)</h3><input id="judulModul" placeholder="Judul Modul"><input id="linkVideo" placeholder="Link YouTube Embed: https://www.youtube.com/embed/ID"><textarea id="descModul" placeholder="Deskripsi"></textarea><select id="katModul"><option>Pemula</option><option>Gemini AI</option><option>Antigravity</option><option>Jualan Prompt</option></select><button class="btn" onclick="tambahModul()">+ Tambah Modul</button></div></div>
+  <button onclick="handleAuth()" id="authBtn" class="w-full bg-yellow-400 text-black font-bold py-3 rounded-xl">MASUK</button>
+  <p id="errorMsg" class="text-red-400 text-sm text-center mt-3"></p>
+  <p id="successMsg" class="text-green-400 text-sm text-center mt-3"></p>
+</div>
 
-  <div id="menu-prompt" class="hidden"><div class="card"><h3>🤖 Prompt AI Siap Jual</h3><div id="listPrompt"></div></div><div class="card hidden" id="boxTambahPrompt"><h3>➕ Tambah Prompt (Admin)</h3><input id="judulPrompt" placeholder="Judul Prompt"><textarea id="isiPrompt" placeholder="Isi prompt..."></textarea><input id="hargaPrompt" type="number" placeholder="Harga, contoh 29000"><button class="btn" onclick="tambahPrompt()">+ Simpan Prompt</button></div></div>
-
-  <div id="menu-builder" class="hidden"><div class="card"><h3>⚡ Bikin Web App Pakai AI</h3><input id="namaApp" placeholder="Nama Aplikasi, contoh: Kasir Warung"><select id="tipeApp"><option>Kasir / Catat Uang</option><option>Katalog Jualan</option><option>Undangan Digital</option><option>Kuis / Game</option><option>Website Jualan</option></select><textarea id="deskApp" placeholder="Jelasin app mau kayak gimana..."></textarea><button class="btn3" onclick="buatPromptBuilder()">1. BUATKAN PROMPT UNTUK ANTIGRAVITY / GEMINI</button><div id="hasilPromptBuilder"></div><button class="btn" onclick="downloadApp()" style="margin-top:10px">2. DOWNLOAD JADI FILE APLIKASI (.html) 📥</button><div id="hasilApp"></div></div></div>
-
-  <div id="menu-testi" class="hidden"><div class="card"><h3>⭐ Testimoni Member</h3><div id="listTesti"></div></div><div class="card"><h3>✍️ Tulis Testimoni</h3><input id="namaTesti" placeholder="Nama Kamu"><textarea id="isiTesti" placeholder="Cerita pengalaman kamu..."></textarea><button class="btn" onclick="tambahTesti()">Kirim Testimoni ⭐</button></div></div>
-
-  <div id="menu-admin" class="hidden"><div class="card"><h3>🛡️ Admin Panel</h3>
-    <h4>🔑 Kode Undangan</h4><div id="kodeList"></div><input id="kodeBaru" placeholder="Kode Baru, contoh DEEGI-VIP"><button class="btn3" onclick="tambahKode()">+ Buat Kode Baru</button>
-    <hr><h4>👥 Member Menunggu Persetujuan (<span id="jmlPending">0</span>)</h4><div id="listPending"></div>
-    <hr><h4>👥 Semua Member (<span id="jmlMember">0</span>)</h4><div id="listMember"></div>
-    <hr><h4>📢 Pengumuman</h4><input id="pengumumanBaru" placeholder="Tulis pengumuman..."><button class="btn" onclick="gantiPengumuman()">Simpan Pengumuman</button>
-  </div></div>
+<!-- DASHBOARD -->
+<div id="dashBox" class="w-full max-w-md bg-zinc-900 p-6 rounded-2xl border border-zinc-800 hidden">
+  <h2 class="text-2xl font-black">Halo, <span id="userName" class="text-yellow-400"></span> 👋</h2>
+  <p id="userEmail" class="text-zinc-400 text-sm"></p>
+  <div class="bg-zinc-800 p-4 rounded-xl mt-5">
+    <p class="text-sm text-zinc-400">Status Member</p>
+    <p class="font-bold text-green-400">✅ AKTIF - Terhubung ke Firebase</p>
+    <p class="text-xs text-zinc-500 mt-1">Data kamu tersimpan di Firestore deegiz-hub</p>
+  </div>
+  <div class="grid grid-cols-2 gap-3 mt-4">
+    <div class="bg-zinc-800 p-4 rounded-xl text-center"><p class="text-2xl">📚</p><p class="font-bold text-sm mt-1">Modul</p></div>
+    <div class="bg-zinc-800 p-4 rounded-xl text-center"><p class="text-2xl">🤖</p><p class="font-bold text-sm mt-1">Prompt</p></div>
+  </div>
+  <button onclick="handleLogout()" class="w-full mt-5 bg-red-500 font-bold py-3 rounded-xl">KELUAR</button>
 </div>
 
 <script type="module">
-import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-import { getFirestore, doc, setDoc, getDoc, getDocs, collection, addDoc, updateDoc, deleteDoc, query, where, orderBy } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
+import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js";
+import { getFirestore, doc, setDoc, getDoc } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
 
-// === GANTI DENGAN CONFIG KAMU YANG BENAR ===
-// For Firebase JS SDK v7.20.0 and later, measurementId is optional
 const firebaseConfig = {
-  apiKey: "AIzaSyCT64wZbzzyIL2ww-uRKbVFqKqTa4IJv_c",
+  apiKey: "AIzaSyCT64wZbzzyIL2xw-uRKbVFqKqTa4IJv_c",
   authDomain: "deegiz-hub.firebaseapp.com",
   projectId: "deegiz-hub",
   storageBucket: "deegiz-hub.firebasestorage.app",
@@ -113,180 +58,66 @@ const firebaseConfig = {
   appId: "1:644103511194:web:d33ea96224386635c95323",
   measurementId: "G-DKPV99L252"
 };
+
 const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
 const db = getFirestore(app);
 
-let currentUserData = null;
-let modulList = [], promptList = [], testiList = [];
-
-window.showLogin = () => { document.getElementById('pagePublic').classList.add('hidden'); document.getElementById('pageLogin').classList.remove('hidden'); }
-window.showHome = () => { document.getElementById('pageLogin').classList.add('hidden'); document.getElementById('pagePublic').classList.remove('hidden'); }
-window.tabAuth = (t) => {
-  document.getElementById('authLogin').classList.toggle('hidden', t!=='login');
-  document.getElementById('authDaftar').classList.toggle('hidden', t!=='daftar');
-  document.getElementById('tabL').style.background = t==='login'?'#00E676':'#1e293b';
-  document.getElementById('tabD').style.background = t==='daftar'?'#00E676':'#1e293b';
+let mode = "login";
+window.switchTab = function(m){
+  mode = m;
+  document.getElementById("tabLogin").className = m==="login" ? "flex-1 py-2 rounded-full bg-yellow-400 text-black font-bold" : "flex-1 py-2 rounded-full text-zinc-300 font-bold";
+  document.getElementById("tabRegister").className = m==="register" ? "flex-1 py-2 rounded-full bg-yellow-400 text-black font-bold" : "flex-1 py-2 rounded-full text-zinc-300 font-bold";
+  document.getElementById("authBtn").innerText = m==="login" ? "MASUK" : "DAFTAR SEKARANG";
+  document.getElementById("nameInput").classList.toggle("hidden", m==="login");
+  document.getElementById("codeInput").classList.toggle("hidden", m==="login");
 }
-window.mintaAkses = () => { window.open('https://wa.me/6281234567890?text='+encodeURIComponent('Halo Admin DeegitaliZ, saya mau minta Kode Undangan.'),'_blank'); }
 
-window.doDaftar = async () => {
-  const nama = document.getElementById('regNama').value.trim();
-  const username = document.getElementById('regUser').value.trim().toLowerCase();
-  const email = document.getElementById('regEmail').value.trim();
-  const pass = document.getElementById('regPass').value;
-  const kode = document.getElementById('regKode').value.trim().toUpperCase();
-  const msg = document.getElementById('authMsg');
-  if(!nama||!username||!email||!pass||!kode) return msg.innerText='Isi semua kolom dulu!';
-  if(pass.length<6) return msg.innerText='Password minimal 6 karakter!';
+window.handleAuth = async function(){
+  const email = document.getElementById("email").value.trim();
+  const pass = document.getElementById("password").value;
+  const name = document.getElementById("nameInput").value.trim();
+  const code = document.getElementById("codeInput").value.trim();
+  const err = document.getElementById("errorMsg");
+  const ok = document.getElementById("successMsg");
+  err.innerText = ""; ok.innerText = "";
+  if(!email || !pass){ err.innerText = "Isi email dan password dulu!"; return; }
   try{
-    // 1. Cek kode undangan
-    const inviteSnap = await getDoc(doc(db,'invites',kode));
-    if(!inviteSnap.exists() || inviteSnap.data().active!==true) return msg.innerText='⛔ Kode Undangan SALAH / Sudah Tidak Aktif. Minta kode baru ke Admin!';
-    // 2. Cek username sudah dipakai?
-    const q = query(collection(db,'users'), where('username','==',username));
-    const cek = await getDocs(q);
-    if(!cek.empty) return msg.innerText='Username sudah dipakai, ganti yang lain!';
-    // 3. Buat akun di Auth
-    const cred = await createUserWithEmailAndPassword(auth, email, pass);
-    // 4. Simpan data di Firestore, approved = false
-    await setDoc(doc(db,'users',cred.user.uid), { nama, username, email, role:'member', approved:false, createdAt:new Date() });
-    // 5. Tambah usedCount kode
-    await updateDoc(doc(db,'invites',kode), { usedCount: (inviteSnap.data().usedCount||0)+1 });
-    msg.style.color='#00E676'; msg.innerText='✅ Berhasil Daftar! Tunggu Admin approve ya, baru bisa login. Hubungi Admin via WA.';
-  }catch(e){ msg.innerText='Gagal: '+e.message; }
+    if(mode === "register"){
+      if(code !== "DEEGIZ-2026"){ err.innerText = "Kode member salah! Pakai DEEGIZ-2026"; return; }
+      if(!name){ err.innerText = "Isi nama lengkap!"; return; }
+      const cred = await createUserWithEmailAndPassword(auth, email, pass);
+      await setDoc(doc(db, "users", cred.user.uid), { name: name, email: email, role: "member", createdAt: new Date().toISOString() });
+      ok.innerText = "Berhasil daftar! Silahkan login...";
+      switchTab("login");
+    } else {
+      await signInWithEmailAndPassword(auth, email, pass);
+    }
+  } catch(e){
+    console.error(e);
+    if(e.code==="auth/email-already-in-use") err.innerText = "Email sudah terdaftar, silahkan Login!";
+    else if(e.code==="auth/invalid-credential") err.innerText = "Email / Password salah!";
+    else if(e.code==="auth/api-key-not-valid") err.innerText = "API Key salah! Cek config di GitHub";
+    else err.innerText = e.message;
+  }
 }
 
-window.doLogin = async () => {
-  const email = document.getElementById('loginEmail').value.trim();
-  const pass = document.getElementById('loginPass').value;
-  const msg = document.getElementById('authMsg');
-  try{
-    const cred = await signInWithEmailAndPassword(auth, email, pass);
-    const snap = await getDoc(doc(db,'users',cred.user.uid));
-    if(!snap.exists()){ await signOut(auth); return msg.innerText='Akun belum lengkap, hubungi Admin.'; }
-    if(snap.data().approved!==true && snap.data().role!=='admin'){ await signOut(auth); return msg.innerText='⏳ Akun kamu belum disetujui Admin. Tunggu ya, hubungi Admin via WA.'; }
-    // Login berhasil, onAuthStateChanged yang akan tampilkan app
-  }catch(e){ msg.innerText='⛔ Login gagal: '+e.message; }
-}
-
-window.logout = async () => { await signOut(auth); location.reload(); }
+window.handleLogout = async function(){ await signOut(auth); }
 
 onAuthStateChanged(auth, async (user)=>{
-  if(!user){ return; }
-  const snap = await getDoc(doc(db,'users',user.uid));
-  if(!snap.exists()) return;
-  currentUserData = { uid:user.uid, ...snap.data() };
-  if(currentUserData.approved!==true && currentUserData.role!=='admin'){ await signOut(auth); return; }
-  document.getElementById('pagePublic').classList.add('hidden');
-  document.getElementById('pageLogin').classList.add('hidden');
-  document.getElementById('pageApp').classList.remove('hidden');
-  document.getElementById('helloUser').innerText = currentUserData.nama;
-  document.getElementById('helloName').innerText = currentUserData.nama;
-  document.getElementById('roleBadge').innerText = currentUserData.role.toUpperCase();
-  const isAdmin = currentUserData.role==='admin';
-  document.getElementById('nAdmin').classList.toggle('hidden', !isAdmin);
-  document.getElementById('boxTambahModul').classList.toggle('hidden', !isAdmin);
-  document.getElementById('boxTambahPrompt').classList.toggle('hidden', !isAdmin);
-  loadAll(); openMenu('home');
+  if(user){
+    document.getElementById("authBox").classList.add("hidden");
+    document.getElementById("dashBox").classList.remove("hidden");
+    document.getElementById("userEmail").innerText = user.email;
+    try{
+      const snap = await getDoc(doc(db, "users", user.uid));
+      document.getElementById("userName").innerText = snap.exists() ? snap.data().name : "Member";
+    } catch(e){ document.getElementById("userName").innerText = "Member"; }
+  } else {
+    document.getElementById("authBox").classList.remove("hidden");
+    document.getElementById("dashBox").classList.add("hidden");
+  }
 });
-
-window.openMenu = (m) => {
-  ['home','modul','prompt','builder','testi','admin'].forEach(x=>document.getElementById('menu-'+x).classList.add('hidden'));
-  ['nHome','nModul','nPrompt','nBuilder','nTesti','nAdmin'].forEach(x=>document.getElementById(x)?.classList.remove('active'));
-  document.getElementById('menu-'+m).classList.remove('hidden');
-  const map={home:'nHome',modul:'nModul',prompt:'nPrompt',builder:'nBuilder',testi:'nTesti',admin:'nAdmin'};
-  document.getElementById(map[m])?.classList.add('active');
-  if(m==='admin') renderAdmin();
-}
-
-async function loadAll(){
-  const m = await getDocs(query(collection(db,'modules'), orderBy('createdAt','desc')));
-  modulList = m.docs.map(d=>({id:d.id, ...d.data()}));
-  const p = await getDocs(query(collection(db,'prompts'), orderBy('createdAt','desc')));
-  promptList = p.docs.map(d=>({id:d.id, ...d.data()}));
-  const t = await getDocs(query(collection(db,'testimonials'), orderBy('createdAt','desc')));
-  testiList = t.docs.map(d=>({id:d.id, ...d.data()}));
-  renderModul(); renderPrompt(); renderTesti();
-}
-
-window.renderModul = () => {
-  const cari = (document.getElementById('cariModul')?.value||'').toLowerCase();
-  const f = modulList.filter(x=> (x.judul||'').toLowerCase().includes(cari) || (x.kategori||'').toLowerCase().includes(cari));
-  document.getElementById('listModul').innerHTML = f.map(x=>`<div class="modul"><span class="badge">${x.kategori||'Modul'}</span> <b>${x.judul}</b><p style="color:#cbd5e1;font-size:13px">${x.deskripsi||''}</p>${x.video?`<div class="video-box"><iframe src="${x.video}" allowfullscreen></iframe></div>`:''}${currentUserData?.role==='admin'?`<button class="btn2" onclick="hapusModul('${x.id}')" style="background:#ef4444">Hapus Modul</button>`:''}</div>`).join('') || 'Belum ada modul. Admin bisa tambah dari Admin Panel.';
-}
-window.hapusModul = async (id) => { if(confirm('Hapus modul ini?')){ await deleteDoc(doc(db,'modules',id)); loadAll(); } }
-window.tambahModul = async () => {
-  const judul=document.getElementById('judulModul').value, video=document.getElementById('linkVideo').value, deskripsi=document.getElementById('descModul').value, kategori=document.getElementById('katModul').value;
-  if(!judul||!video) return alert('Isi judul & link video!');
-  await addDoc(collection(db,'modules'), {judul, video, deskripsi, kategori, createdAt:new Date()});
-  alert('Modul ditambah!'); loadAll(); openMenu('modul');
-}
-window.renderPrompt = () => {
-  document.getElementById('listPrompt').innerHTML = promptList.map(x=>`<div class="prompt-box"><b>${x.judul}</b> <span class="badge">Rp ${Number(x.harga||0).toLocaleString('id-ID')}</span>\n\n${x.isi}\n\n<button onclick="copyText(\`${(x.isi||'').replace(/`/g,'')}\`)" style="background:#00E676;border:none;padding:8px 12px;border-radius:8px;font-weight:700">Copy Prompt</button> ${currentUserData?.role==='admin'?`<button onclick="hapusPrompt('${x.id}')" style="background:#ef4444;border:none;padding:8px 12px;border-radius:8px;color:white">Hapus</button>`:''}</div>`).join('') || 'Belum ada prompt.';
-}
-window.hapusPrompt = async (id) => { if(confirm('Hapus prompt ini?')){ await deleteDoc(doc(db,'prompts',id)); loadAll(); } }
-window.tambahPrompt = async () => {
-  const judul=document.getElementById('judulPrompt').value, isi=document.getElementById('isiPrompt').value, harga=Number(document.getElementById('hargaPrompt').value||29000);
-  if(!judul||!isi) return alert('Isi judul & isi prompt!');
-  await addDoc(collection(db,'prompts'), {judul, isi, harga, createdAt:new Date()});
-  alert('Prompt ditambah!'); loadAll(); openMenu('prompt');
-}
-window.copyText = (t) => { navigator.clipboard.writeText(t); alert('Tersalin!'); }
-window.renderTesti = () => {
-  document.getElementById('listTesti').innerHTML = testiList.map(x=>`<div class="modul"><b>${x.nama}</b><p>${x.isi}</p>${currentUserData?.role==='admin'?`<button class="btn2" onclick="hapusTesti('${x.id}')" style="background:#ef4444">Hapus</button>`:''}</div>`).join('') || 'Belum ada testimoni.';
-  document.getElementById('testiPublic').innerHTML = testiList.slice(0,2).map(x=>`<p><b>${x.nama}</b><br>"${x.isi}"</p>`).join('') || 'Belum ada testimoni.';
-}
-window.hapusTesti = async (id) => { if(confirm('Hapus testimoni?')){ await deleteDoc(doc(db,'testimonials',id)); loadAll(); } }
-window.tambahTesti = async () => {
-  const nama=document.getElementById('namaTesti').value, isi=document.getElementById('isiTesti').value;
-  if(!nama||!isi) return alert('Isi nama & testimoni!');
-  await addDoc(collection(db,'testimonials'), {nama, isi, createdAt:new Date()});
-  alert('Makasih testimoninya!'); loadAll();
-}
-window.buatPromptBuilder = () => {
-  const nama=document.getElementById('namaApp').value||'Aplikasi Saya';
-  const tipe=document.getElementById('tipeApp').value;
-  const desk=document.getElementById('deskApp').value||'Aplikasi modern dan gampang dipakai di HP';
-  const prompt = `Buatkan saya web app lengkap bernama "${nama}" tipe ${tipe}.\nDeskripsi: ${desk}\nSyarat: Desain modern, responsif di HP, ada Home, Dashboard, fitur utama ${tipe}, data di LocalStorage, ada tombol tambah, hapus, edit, dalam 1 file HTML saja, tampilkan contoh data.`;
-  window._lastPrompt = prompt;
-  document.getElementById('hasilPromptBuilder').innerHTML = `<div class="prompt-box">${prompt}</div><button class="btn2" onclick="copyText(window._lastPrompt)">📋 Copy Prompt Untuk Antigravity / Gemini</button>`;
-}
-window.downloadApp = () => {
-  const nama=document.getElementById('namaApp').value||'Aplikasi Saya';
-  const tipe=document.getElementById('tipeApp').value;
-  const html = `<!DOCTYPE html><html><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${nama}</title><style>body{font-family:Arial;padding:16px;background:#0f172a;color:white}.top{background:#00E676;color:#000;padding:16px;border-radius:14px;text-align:center}input{width:100%;padding:12px;margin:8px 0;border-radius:10px;border:none}button{background:#00E676;border:none;padding:12px;width:100%;border-radius:10px;font-weight:bold}.card{background:#1e293b;padding:14px;border-radius:12px;margin-top:12px}</style></head><body><div class="top"><h2>${nama}</h2><p>${tipe} | Dibuat di DeegitaliZ</p></div><div class="card"><input id="a" placeholder="Nama Data"><input id="b" type="number" placeholder="Harga / Jumlah"><button onclick="simpan()">+ Simpan</button><div id="list"></div></div><script>let d=JSON.parse(localStorage.getItem('d')||'[]');function render(){document.getElementById('list').innerHTML=d.map((x,i)=>'<p>'+x.a+' - Rp '+x.b+' <button onclick="hapus('+i+')">Hapus</button></p>').join('')}function simpan(){let a=document.getElementById('a').value,b=document.getElementById('b').value;if(!a)return alert('Isi dulu!');d.push({a,b});localStorage.setItem('d',JSON.stringify(d));render()}function hapus(i){d.splice(i,1);localStorage.setItem('d',JSON.stringify(d));render()}render();<\/script></body></html>`;
-  const blob=new Blob([html],{type:'text/html'}); const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download=nama.replace(/[^a-z0-9]/gi,'-')+'.html'; a.click();
-  document.getElementById('hasilApp').innerHTML=`<div class="prompt-box" style="background:white;color:black">✅ <b>${nama}</b> berhasil jadi file! Buka file itu di HP mana aja.</div>`;
-}
-window.gantiPengumuman = () => { const p=document.getElementById('pengumumanBaru').value; if(p) document.getElementById('pengumumanText').innerText=p; alert('Pengumuman diganti!'); }
-
-async function renderAdmin(){
-  const all = await getDocs(collection(db,'users'));
-  const users = all.docs.map(d=>({id:d.id, ...d.data()}));
-  const pending = users.filter(u=>u.approved!==true && u.role!=='admin');
-  const members = users.filter(u=>u.role==='member' && u.approved===true);
-  document.getElementById('jmlPending').innerText = pending.length;
-  document.getElementById('jmlMember').innerText = members.length;
-  document.getElementById('listPending').innerHTML = pending.map(u=>`<div class="modul"><b>${u.nama}</b> (@${u.username})<br><small>${u.email}</small><br><button class="btn2" onclick="approveMember('${u.id}')" style="background:#00E676;color:#000;margin-top:6px">✅ Approve</button> <button class="btn2" onclick="hapusMember('${u.id}')" style="background:#ef4444">Tolak / Hapus</button></div>`).join('') || 'Tidak ada yang menunggu.';
-  document.getElementById('listMember').innerHTML = members.map(u=>`<div class="modul"><b>${u.nama}</b> (@${u.username})<br><small>${u.email}</small><br><button class="btn2" onclick="blokirMember('${u.id}')" style="background:#f59e0b;color:#000;margin-top:6px">Blokir</button> <button class="btn2" onclick="hapusMember('${u.id}')" style="background:#ef4444">Hapus</button></div>`).join('') || 'Belum ada member.';
-  const inv = await getDocs(collection(db,'invites'));
-  document.getElementById('kodeList').innerHTML = inv.docs.map(d=>{ const v=d.data(); return `<div class="modul">${v.code} - Dipakai: ${v.usedCount||0} - ${v.active?'Aktif':'Nonaktif'} <button class="btn2" onclick="hapusKode('${d.id}')" style="background:#ef4444;margin-left:6px">Hapus</button></div>` }).join('') || 'Belum ada kode.';
-}
-window.approveMember = async (id) => { await updateDoc(doc(db,'users',id), {approved:true}); alert('Member di-approve!'); renderAdmin(); }
-window.blokirMember = async (id) => { await updateDoc(doc(db,'users',id), {approved:false}); alert('Member diblokir, tidak bisa login lagi.'); renderAdmin(); }
-window.hapusMember = async (id) => { if(confirm('Hapus member ini? Dia tidak bisa login lagi.')){ await deleteDoc(doc(db,'users',id)); renderAdmin(); } }
-window.tambahKode = async () => { const k=document.getElementById('kodeBaru').value.trim().toUpperCase(); if(!k) return alert('Isi kode dulu!'); await setDoc(doc(db,'invites',k), {code:k, active:true, maxUse:100, usedCount:0}); alert('Kode dibuat: '+k); renderAdmin(); }
-window.hapusKode = async (id) => { if(confirm('Hapus kode ini?')){ await deleteDoc(doc(db,'invites',id)); renderAdmin(); } }
-
-// Load testimoni publik tanpa login
-(async()=>{
-  try{
-    const t = await getDocs(query(collection(db,'testimonials'), orderBy('createdAt','desc')));
-    const list = t.docs.map(d=>d.data());
-    document.getElementById('testiPublic').innerHTML = list.slice(0,2).map(x=>`<p><b>${x.nama}</b><br>"${x.isi}"</p>`).join('') || 'Belum ada testimoni.';
-  }catch(e){ /* belum login, biarkan kosong */ }
-})();
 </script>
 </body>
 </html>
