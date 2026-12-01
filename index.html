@@ -120,6 +120,7 @@ const firebaseConfig = { apiKey: "AIzaSyCT64wZbzzyIL2ww-uRKbVFqKqTa4IJv_c",
   measurementId: "G-DKPV99L252"};
 };
 const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
 const db = getFirestore(app);
 let mode="login"; let currentRole="member"; let allModuls=[];
 let defaultModuls=[
