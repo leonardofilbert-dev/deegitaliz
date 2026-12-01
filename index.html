@@ -5,195 +5,112 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>DEEGIZ HUB</title>
 <script src="https://cdn.tailwindcss.com"></script>
-<style>body{font-family:system-ui} .no-scrollbar::-webkit-scrollbar{display:none}</style>
 </head>
 <body class="bg-[#0a0a0a] text-white">
 
-<!-- ========== AUTH ========== -->
 <div id="authBox" class="min-h-screen flex items-center justify-center p-4">
   <div class="w-full max-w-md bg-zinc-900 p-6 rounded-2xl border border-zinc-800">
     <h1 class="text-3xl font-black text-center">DEEGIZ <span class="text-yellow-400">HUB</span></h1>
     <p class="text-center text-zinc-400 text-sm mt-1 mb-6">Member Area Premium</p>
     <div class="flex bg-zinc-800 rounded-full p-1 mb-4">
-      <button id="tabLogin" onclick="switchTab('login')" class="flex-1 py-2 rounded-full bg-yellow-400 text-black font-bold">Login</button>
-      <button id="tabRegister" onclick="switchTab('register')" class="flex-1 py-2 rounded-full text-zinc-300 font-bold">Daftar</button>
+      <button type="button" id="tabLogin" onclick="switchTab('login')" class="flex-1 py-2 rounded-full bg-yellow-400 text-black font-bold">Login</button>
+      <button type="button" id="tabRegister" onclick="switchTab('register')" class="flex-1 py-2 rounded-full text-zinc-300 font-bold">Daftar</button>
     </div>
-    <input id="email" type="email" placeholder="Email" class="w-full mb-3 p-3 rounded-xl bg-zinc-800 border border-zinc-700 outline-none">
-    <input id="password" type="password" placeholder="Password (min 6 karakter)" class="w-full mb-3 p-3 rounded-xl bg-zinc-800 border border-zinc-700 outline-none">
-    <input id="nameInput" type="text" placeholder="Nama Lengkap" class="w-full mb-3 p-3 rounded-xl bg-zinc-800 border border-zinc-700 outline-none hidden">
-    <input id="codeInput" type="text" placeholder="Kode Member : DEEGIZ-2026" class="w-full mb-4 p-3 rounded-xl bg-zinc-800 border border-zinc-700 outline-none hidden">
-    <button onclick="handleAuth()" id="authBtn" class="w-full bg-yellow-400 text-black font-bold py-3 rounded-xl">MASUK</button>
+    <input id="email" type="email" placeholder="Email" class="w-full mb-3 p-3 rounded-xl bg-zinc-800 border border-zinc-700 outline-none text-white">
+    <input id="password" type="password" placeholder="Password" class="w-full mb-3 p-3 rounded-xl bg-zinc-800 border border-zinc-700 outline-none text-white">
+    <input id="nameInput" type="text" placeholder="Nama Lengkap" class="w-full mb-3 p-3 rounded-xl bg-zinc-800 border border-zinc-700 outline-none text-white hidden">
+    <input id="codeInput" type="text" placeholder="Kode Member : DEEGIZ-2026" class="w-full mb-4 p-3 rounded-xl bg-zinc-800 border border-zinc-700 outline-none text-white hidden">
+    <button type="button" onclick="handleAuth()" id="authBtn" class="w-full bg-yellow-400 text-black font-bold py-3 rounded-xl">MASUK</button>
     <p id="errorMsg" class="text-red-400 text-sm text-center mt-3"></p>
     <p id="successMsg" class="text-green-400 text-sm text-center mt-3"></p>
   </div>
 </div>
 
-<!-- ========== APP LAYOUT ========== -->
-<div id="appBox" class="hidden md:flex min-h-screen">
-  <!-- SIDEBAR DESKTOP -->
-  <div class="w-64 bg-[#111111] border-r border-zinc-800 p-4 hidden md:flex flex-col fixed h-full">
-    <div class="flex items-center gap-2 mb-6"><div class="w-9 h-9 bg-yellow-400 rounded-lg flex items-center justify-center font-black text-black text-xl">D</div><div><p class="font-black leading-none">DEEGIZ</p><p class="text-[11px] text-green-400 font-bold">MEMBER HUB</p></div></div>
-    <button class="bg-green-900/40 border border-green-500/30 text-green-300 font-bold py-2.5 rounded-xl mb-4">✦ Kontribusi</button>
-    <p class="text-[11px] text-zinc-500 font-bold mb-2">NAVIGASI UTAMA</p>
-    <button onclick="showSection('home')" class="navBtn text-left px-3 py-2.5 rounded-lg bg-green-900/30 text-green-300 font-bold">🏠 Home</button>
-    <button onclick="showSection('modul')" class="navBtn text-left px-3 py-2.5 rounded-lg text-zinc-300">📚 Modul Pembelajaran</button>
-    <button onclick="showSection('library')" class="navBtn text-left px-3 py-2.5 rounded-lg text-zinc-300">📝 Catatan & Simpan</button>
-    <p class="text-[11px] text-zinc-500 font-bold mt-5 mb-2">EKOSISTEM & PROGRES</p>
-    <button onclick="showSection('library')" class="text-left px-3 py-2.5 text-zinc-400">🔗 DeegizLink</button>
-    <button onclick="showSection('library')" class="text-left px-3 py-2.5 text-zinc-400">🧩 Deegiz Library</button>
-    <button onclick="showSection('gallery')" class="text-left px-3 py-2.5 text-zinc-400">🖼️ Deegiz Gallery</button>
-    <button onclick="showSection('testi')" class="text-left px-3 py-2.5 text-zinc-400">⭐ Testimoni</button>
-    <div class="mt-auto flex items-center gap-2 border-t border-zinc-800 pt-3"><div class="w-9 h-9 bg-zinc-700 rounded-full flex items-center justify-center">👤</div><div class="flex-1"><p id="sideName" class="font-bold text-sm">Member</p><p class="text-xs text-zinc-500">Edit Profil</p></div><button onclick="handleLogout()" class="text-zinc-400">🚪</button></div>
-  </div>
-
-  <!-- MAIN -->
-  <div class="flex-1 md:ml-64 pb-24 md:pb-0">
-    <div class="sticky top-0 bg-[#0a0a0a]/90 backdrop-blur p-4 flex items-center gap-3 border-b border-zinc-800">
-      <div class="md:hidden w-9 h-9 bg-yellow-400 rounded-lg flex items-center justify-center font-black text-black">D</div>
-      <div class="flex-1"><p class="text-xs text-zinc-500">DEEGIZ MEMBER HUB</p><p class="font-bold" id="pageTitle">Home</p></div>
-      <div class="hidden sm:flex items-center bg-zinc-900 border border-zinc-800 rounded-full px-3 py-2 gap-2 flex-1 max-w-xs"><span>🔍</span><input id="searchInput" oninput="filterModul()" placeholder="Cari materi..." class="bg-transparent outline-none text-sm w-full"><span class="text-[10px] bg-zinc-800 px-2 py-1 rounded">Ctrl K</span></div>
-      <button onclick="handleLogout()" class="text-sm bg-zinc-900 border border-zinc-800 px-3 py-2 rounded-full">Keluar</button>
+<div id="appBox" class="hidden min-h-screen p-4">
+  <div class="max-w-3xl mx-auto">
+    <div class="flex justify-between items-center"><h1 class="text-2xl font-black">DEEGIZ HUB</h1><button onclick="handleLogout()" class="bg-zinc-800 px-4 py-2 rounded-full text-sm">Keluar</button></div>
+    <h2 class="text-3xl font-black mt-8">Selamat Datang, <span id="userName">Member</span>!</h2>
+    <p class="text-zinc-400">Kamu berhasil masuk! Tampilan lengkapnya kita pasang setelah login jalan.</p>
+    <div id="adminPanel" class="hidden mt-4 bg-yellow-400 text-black p-3 rounded-xl font-bold">Kamu Login Sebagai ADMIN ✅</div>
+    <div class="grid grid-cols-2 gap-3 mt-6">
+      <div class="bg-zinc-900 border border-zinc-800 p-4 rounded-2xl"><p class="text-2xl">📚</p><p class="font-bold mt-2">Modul Belajar</p></div>
+      <div class="bg-zinc-900 border border-zinc-800 p-4 rounded-2xl"><p class="text-2xl">🧩</p><p class="font-bold mt-2">Deegiz Library</p></div>
     </div>
-
-    <!-- HOME -->
-    <div id="sec-home" class="p-4 md:p-8 max-w-5xl mx-auto">
-      <h1 class="text-3xl md:text-5xl font-black text-center">Selamat Datang, <span id="userName">Member</span>!</h1>
-      <p class="text-center text-zinc-400 mt-2">Mau belajar atau praktik membuat web app AI apa hari ini?</p>
-      <div class="mt-6 flex bg-zinc-900 border border-zinc-800 rounded-full p-2 max-w-xl mx-auto"><span class="px-2">🔍</span><input oninput="document.getElementById('searchInput').value=this.value; filterModul()" placeholder="Cari materi video, modul, catatan, atau Deegiz Library..." class="bg-transparent outline-none text-sm w-full"></div>
-
-      <!-- MENU CARDS -->
-      <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 mt-6">
-        <button onclick="showSection('modul')" class="bg-zinc-900 border border-zinc-800 p-4 rounded-2xl text-left"><p class="text-2xl">📺</p><p class="font-bold mt-2 text-sm">Modul Belajar</p><p class="text-xs text-zinc-500">Video Kurikulum</p></button>
-        <button onclick="showSection('library')" class="bg-zinc-900 border border-zinc-800 p-4 rounded-2xl text-left"><p class="text-2xl">🧩</p><p class="font-bold mt-2 text-sm">Deegiz Library</p><p class="text-xs text-zinc-500">Komponen UI</p></button>
-        <button onclick="showSection('library')" class="bg-zinc-900 border border-zinc-800 p-4 rounded-2xl text-left"><p class="text-2xl">📝</p><p class="font-bold mt-2 text-sm">Catatan Saya</p><p class="text-xs text-zinc-500">Catatan & Link</p></button>
-        <button onclick="showSection('library')" class="bg-zinc-900 border border-zinc-800 p-4 rounded-2xl text-left"><p class="text-2xl">🔗</p><p class="font-bold mt-2 text-sm">DeegizLink</p><p class="text-xs text-zinc-500">Resource & File</p></button>
-        <button onclick="showSection('gallery')" class="bg-zinc-900 border border-zinc-800 p-4 rounded-2xl text-left"><p class="text-2xl">🖼️</p><p class="font-bold mt-2 text-sm">Deegiz Gallery</p><p class="text-xs text-zinc-500">Karya Member</p></button>
-        <button onclick="showSection('modul')" class="bg-zinc-900 border border-zinc-800 p-4 rounded-2xl text-left"><p class="text-2xl">📈</p><p class="font-bold mt-2 text-sm">Progres Belajar</p><p class="text-xs text-zinc-500">Roadmap & Streak</p></button>
-        <button onclick="showSection('testi')" class="bg-zinc-900 border border-zinc-800 p-4 rounded-2xl text-left"><p class="text-2xl">⭐</p><p class="font-bold mt-2 text-sm">Testimoni</p><p class="text-xs text-zinc-500">Cerita Member</p></button>
-        <a href="https://wa.me/6281234567890" target="_blank" class="bg-zinc-900 border border-zinc-800 p-4 rounded-2xl text-left"><p class="text-2xl">🎧</p><p class="font-bold mt-2 text-sm">Kontak Admin</p><p class="text-xs text-zinc-500">Chat WhatsApp</p></a>
-      </div>
-
-      <div class="flex items-center justify-between mt-8 mb-4"><h2 class="font-black text-xl">Modul Rekomendasi Utama <span class="text-[10px] bg-green-900 text-green-300 px-2 py-1 rounded-full ml-1">MULAI DARI SINI</span></h2>
-      <!-- ADMIN ONLY -->
-      <div id="adminPanel" class="hidden"><button onclick="toggleAdminForm()" class="bg-yellow-400 text-black font-bold px-4 py-2 rounded-full text-sm">+ Tambah Modul (Admin)</button></div></div>
-
-      <div id="adminForm" class="hidden bg-zinc-900 border border-yellow-400/30 p-4 rounded-2xl mb-4">
-        <p class="font-bold mb-2">Tambah / Edit Modul (Admin Saja)</p>
-        <input id="mTitle" placeholder="Judul Modul, misal: MEMBUAT WEB APP DENGAN GOOGLE APPS SCRIPT" class="w-full mb-2 p-3 rounded-xl bg-zinc-800 border border-zinc-700 outline-none">
-        <textarea id="mDesc" placeholder="Deskripsi modul..." class="w-full mb-2 p-3 rounded-xl bg-zinc-800 border border-zinc-700 outline-none"></textarea>
-        <input id="mVideo" placeholder="Link Video YouTube / Drive (opsional)" class="w-full mb-3 p-3 rounded-xl bg-zinc-800 border border-zinc-700 outline-none">
-        <button onclick="saveModul()" class="bg-yellow-400 text-black font-bold px-5 py-2 rounded-xl">Simpan Modul</button>
-      </div>
-
-      <div id="modulList" class="grid md:grid-cols-2 gap-4"></div>
-      <p id="emptyModul" class="text-center text-zinc-500 py-10 hidden">Belum ada modul. Admin silahkan tambah.</p>
-    </div>
-
-    <!-- OTHER SECTIONS -->
-    <div id="sec-modul" class="hidden p-4 md:p-8 max-w-5xl mx-auto"><h2 class="text-2xl font-black">📚 Semua Modul</h2><p class="text-zinc-400 text-sm mt-1">Semua materi ada di Home, scroll ke bawah.</p><button onclick="showSection('home')" class="mt-4 bg-yellow-400 text-black font-bold px-4 py-2 rounded-full">Lihat Modul</button></div>
-    <div id="sec-library" class="hidden p-4 md:p-8 max-w-5xl mx-auto"><h2 class="text-2xl font-black">🧩 Deegiz Library</h2><p class="text-zinc-400 mt-2">Kumpulan prompt, komponen UI, dan file resource. Admin yang update di sini.</p><div class="bg-zinc-900 border border-zinc-800 p-4 rounded-2xl mt-4"><p class="font-bold">Prompt Caption Jualan</p><p class="text-sm text-zinc-400">Buatkan caption jualan yang menarik...</p><button onclick="navigator.clipboard.writeText('Buatkan caption jualan yang menarik untuk produk saya')" class="bg-yellow-400 text-black text-xs font-bold px-3 py-2 rounded-lg mt-2">COPY</button></div></div>
-    <div id="sec-gallery" class="hidden p-4 md:p-8 max-w-5xl mx-auto"><h2 class="text-2xl font-black">🖼️ Deegiz Gallery</h2><p class="text-zinc-400 mt-2">Karya member akan tampil di sini.</p></div>
-    <div id="sec-testi" class="hidden p-4 md:p-8 max-w-5xl mx-auto"><h2 class="text-2xl font-black">⭐ Testimoni</h2><div class="bg-zinc-900 border border-zinc-800 p-4 rounded-2xl mt-4"><p>⭐⭐⭐⭐⭐</p><p class="font-bold mt-1">“Belajar di Deegiz gampang banget, langsung bisa bikin web!”</p><p class="text-sm text-zinc-500">- Member Deegiz</p></div></div>
   </div>
-</div>
-
-<!-- BOTTOM NAV HP -->
-<div id="bottomNav" class="hidden fixed bottom-0 left-0 right-0 bg-[#111111] border-t border-zinc-800 flex justify-around py-2 md:hidden z-50">
-  <button onclick="showSection('home')" class="text-center"><p class="text-xl">🏠</p><p class="text-[10px]">Home</p></button>
-  <button onclick="showSection('modul')" class="text-center"><p class="text-xl">📚</p><p class="text-[10px]">Modul</p></button>
-  <button onclick="showSection('library')" class="text-center"><p class="text-xl">🧩</p><p class="text-[10px]">Library</p></button>
-  <button onclick="showSection('gallery')" class="text-center"><p class="text-xl">🖼️</p><p class="text-[10px]">Gallery</p></button>
-  <button onclick="showSection('testi')" class="text-center"><p class="text-xl">⭐</p><p class="text-[10px]">Testi</p></button>
 </div>
 
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
 import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js";
-import { getFirestore, doc, setDoc, getDoc, collection, addDoc, getDocs, deleteDoc, query, orderBy } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
+import { getFirestore, doc, setDoc, getDoc } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
 
-const firebaseConfig = { apiKey: "AIzaSyCT64wZbzzyIL2ww-uRKbVFqKqTa4IJv_c",
+const firebaseConfig = {
+  apiKey: "AIzaSyCT64wZbzzyIL2xw-uRKbVFqKqTa4IJv_c",
   authDomain: "deegiz-hub.firebaseapp.com",
   projectId: "deegiz-hub",
   storageBucket: "deegiz-hub.firebasestorage.app",
   messagingSenderId: "644103511194",
   appId: "1:644103511194:web:d33ea96224386635c95323",
-  measurementId: "G-DKPV99L252"};
+  measurementId: "G-DKPV99L252"
 };
+
 const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
 const db = getFirestore(app);
-let mode="login"; let currentRole="member"; let allModuls=[];
-let defaultModuls=[
- {title:"MEMBUAT WEB APP DENGAN GOOGLE APPS SCRIPT", desc:"Modul utama yang wajib diselesaikan. Belajar sambil praktik agar tidak terjadi kesalahan selama proses pengerjaan Web App.", video:""},
- {title:"MEMBUAT WEB APP DENGAN GEMINI WEB", desc:"Pelajari materi fundamental web app AI terstruktur bersama mentor Deegiz.", video:""}
-];
+let mode = "login";
 
-window.switchTab=function(m){ mode=m; document.getElementById("tabLogin").className=m==="login"?"flex-1 py-2 rounded-full bg-yellow-400 text-black font-bold":"flex-1 py-2 rounded-full text-zinc-300 font-bold"; document.getElementById("tabRegister").className=m==="register"?"flex-1 py-2 rounded-full bg-yellow-400 text-black font-bold":"flex-1 py-2 rounded-full text-zinc-300 font-bold"; document.getElementById("authBtn").innerText=m==="login"?"MASUK":"DAFTAR SEKARANG"; document.getElementById("nameInput").classList.toggle("hidden",m==="login"); document.getElementById("codeInput").classList.toggle("hidden",m==="login"); }
-window.handleAuth=async function(){
- const email=document.getElementById("email").value.trim(); const pass=document.getElementById("password").value; const name=document.getElementById("nameInput").value.trim(); const code=document.getElementById("codeInput").value.trim(); const err=document.getElementById("errorMsg"); const ok=document.getElementById("successMsg"); err.innerText=""; ok.innerText="";
- if(!email||!pass){err.innerText="Isi email dan password dulu!";return;}
- try{
-  if(mode==="register"){ if(code!=="DEEGIZ-2026"){err.innerText="Kode member salah! Pakai DEEGIZ-2026";return;} if(!name){err.innerText="Isi nama lengkap!";return;} const cred=await createUserWithEmailAndPassword(auth,email,pass); await setDoc(doc(db,"users",cred.user.uid),{name:name,email:email,role:"member",createdAt:new Date().toISOString()}); ok.innerText="Berhasil daftar! Silahkan login..."; switchTab("login"); }
-  else{ await signInWithEmailAndPassword(auth,email,pass); }
- }catch(e){ if(e.code==="auth/email-already-in-use") err.innerText="Email sudah terdaftar, silahkan Login!"; else if(e.code==="auth/invalid-credential") err.innerText="Email / Password salah!"; else err.innerText=e.message; }
-}
-window.handleLogout=async function(){ await signOut(auth); }
-window.showSection=function(id){
- ["home","modul","library","gallery","testi"].forEach(s=>document.getElementById("sec-"+s).classList.add("hidden"));
- document.getElementById("sec-"+id).classList.remove("hidden");
- document.getElementById("pageTitle").innerText = id==="home"?"Home":id;
- if(id==="modul"){ document.getElementById("sec-home").classList.remove("hidden"); }
- window.scrollTo(0,0);
-}
-window.toggleAdminForm=function(){ document.getElementById("adminForm").classList.toggle("hidden"); }
-window.saveModul=async function(){
- if(currentRole!=="admin"){ alert("Hanya Admin yang bisa tambah!"); return; }
- const t=document.getElementById("mTitle").value.trim(); const d=document.getElementById("mDesc").value.trim(); const v=document.getElementById("mVideo").value.trim();
- if(!t){ alert("Isi judul dulu!"); return; }
- await addDoc(collection(db,"modules"),{title:t,desc:d,video:v,createdAt:Date.now()});
- document.getElementById("mTitle").value=""; document.getElementById("mDesc").value=""; document.getElementById("mVideo").value="";
- document.getElementById("adminForm").classList.add("hidden"); loadModuls();
-}
-window.deleteModul=async function(id){
- if(currentRole!=="admin"){ alert("Hanya Admin!"); return; }
- if(!confirm("Hapus modul ini?")) return;
- await deleteDoc(doc(db,"modules",id)); loadModuls();
-}
-window.filterModul=function(){
- const q=(document.getElementById("searchInput")?.value||"").toLowerCase();
- renderModuls(allModuls.filter(m=>m.title.toLowerCase().includes(q)));
-}
-function renderModuls(list){
- const box=document.getElementById("modulList"); box.innerHTML="";
- document.getElementById("emptyModul").classList.toggle("hidden", list.length>0);
- list.forEach((m,i)=>{
-  const div=document.createElement("div"); div.className="bg-zinc-900 border border-zinc-800 p-5 rounded-2xl";
-  div.innerHTML=`<div class="flex gap-2 mb-3"><span class="text-[10px] bg-yellow-400 text-black font-bold px-2 py-1 rounded-full">★ REKOMENDASI</span><span class="text-[10px] bg-zinc-800 px-2 py-1 rounded-full">MODUL 0${i+1}</span><span class="text-[10px] bg-green-900 text-green-300 px-2 py-1 rounded-full">MULAI DARI SINI</span></div><h3 class="font-black text-lg leading-tight">${m.title}</h3><p class="text-sm text-zinc-400 mt-2">${m.desc||""}</p><div class="flex gap-2 mt-4">${m.video?`<a href="${m.video}" target="_blank" class="bg-yellow-400 text-black text-xs font-bold px-4 py-2 rounded-full">▶ TONTON VIDEO</a>`:`<button class="bg-yellow-400 text-black text-xs font-bold px-4 py-2 rounded-full">MULAI BELAJAR</button>`}${currentRole==="admin"?`<button onclick="deleteModul('${m.id}')" class="bg-red-500/20 text-red-400 text-xs font-bold px-3 py-2 rounded-full">Hapus (Admin)</button>`:""}</div>`;
-  box.appendChild(div);
- });
-}
-async function loadModuls(){
- try{
-  const snap=await getDocs(collection(db,"modules"));
-  if(snap.empty){ allModuls=defaultModuls.map((m,i)=>({...m,id:"default-"+i})); }
-  else{ allModuls=snap.docs.map(d=>({id:d.id,...d.data()})); }
- }catch(e){ allModuls=defaultModuls.map((m,i)=>({...m,id:"default-"+i})); }
- renderModuls(allModuls);
-}
+window.switchTab = function(m){
+  mode = m;
+  document.getElementById("tabLogin").className = m==="login" ? "flex-1 py-2 rounded-full bg-yellow-400 text-black font-bold" : "flex-1 py-2 rounded-full text-zinc-300 font-bold";
+  document.getElementById("tabRegister").className = m==="register" ? "flex-1 py-2 rounded-full bg-yellow-400 text-black font-bold" : "flex-1 py-2 rounded-full text-zinc-300 font-bold";
+  document.getElementById("authBtn").innerText = m==="login" ? "MASUK" : "DAFTAR SEKARANG";
+  document.getElementById("nameInput").classList.toggle("hidden", m==="login");
+  document.getElementById("codeInput").classList.toggle("hidden", m==="login");
+};
+
+window.handleAuth = async function(){
+  const email = document.getElementById("email").value.trim();
+  const pass = document.getElementById("password").value;
+  const name = document.getElementById("nameInput").value.trim();
+  const code = document.getElementById("codeInput").value.trim();
+  const err = document.getElementById("errorMsg");
+  const ok = document.getElementById("successMsg");
+  err.innerText = ""; ok.innerText = "";
+  if(!email || !pass){ err.innerText = "Isi email dan password dulu!"; return; }
+  try{
+    if(mode === "register"){
+      if(code !== "DEEGIZ-2026"){ err.innerText = "Kode member salah! Pakai DEEGIZ-2026"; return; }
+      if(!name){ err.innerText = "Isi nama lengkap!"; return; }
+      const cred = await createUserWithEmailAndPassword(auth, email, pass);
+      await setDoc(doc(db, "users", cred.user.uid), { name: name, email: email, role: "member", createdAt: new Date().toISOString() });
+      ok.innerText = "Berhasil daftar! Silahkan Login...";
+      switchTab("login");
+    } else {
+      await signInWithEmailAndPassword(auth, email, pass);
+    }
+  }catch(e){
+    console.log(e);
+    if(e.code === "auth/email-already-in-use") err.innerText = "Email sudah terdaftar, silahkan Login!";
+    else if(e.code === "auth/invalid-credential") err.innerText = "Email / Password salah!";
+    else if(e.code === "auth/api-key-not-valid") err.innerText = "API Key tidak valid! Cek Firebase Console.";
+    else err.innerText = e.message;
+  }
+};
+
+window.handleLogout = async function(){ await signOut(auth); };
+
 onAuthStateChanged(auth, async (user)=>{
- if(user){
-  document.getElementById("authBox").classList.add("hidden");
-  document.getElementById("appBox").classList.remove("hidden"); document.getElementById("appBox").classList.add("md:flex");
-  document.getElementById("bottomNav").classList.remove("hidden"); document.getElementById("bottomNav").classList.add("flex");
-  let name="Member"; try{ const snap=await getDoc(doc(db,"users",user.uid)); if(snap.exists()){ name=snap.data().name||"Member"; currentRole=snap.data().role||"member"; } }catch(e){}
-  document.getElementById("userName").innerText=name; document.getElementById("sideName").innerText=name;
-  if(currentRole==="admin"){ document.getElementById("adminPanel").classList.remove("hidden"); }
-  loadModuls();
- } else {
-  document.getElementById("authBox").classList.remove("hidden");
-  document.getElementById("appBox").classList.add("hidden");
-  document.getElementById("bottomNav").classList.add("hidden");
- }
+  if(user){
+    document.getElementById("authBox").classList.add("hidden");
+    document.getElementById("appBox").classList.remove("hidden");
+    let name = "Member"; let role = "member";
+    try{ const snap = await getDoc(doc(db, "users", user.uid)); if(snap.exists()){ name = snap.data().name || "Member"; role = snap.data().role || "member"; } }catch(e){}
+    document.getElementById("userName").innerText = name;
+    if(role === "admin") document.getElementById("adminPanel").classList.remove("hidden");
+  } else {
+    document.getElementById("authBox").classList.remove("hidden");
+    document.getElementById("appBox").classList.add("hidden");
+  }
 });
 </script>
 </body>
