@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Deegiz — Portal Belajar</title>
+<style>
+:root{--a:#2563eb;--b:#e0ecff;--bg:#f2f7ff;--t:#1e293b;--m:#64748b;--c:#fff;--r:16px;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--t);min-height:100vh}
+header{display:flex;align-items:center;gap:8px;padding:12px 16px;background:var(--a);color:#fff;position:sticky;top:0;z-index:5;flex-wrap:wrap}
+header h1{font-size:1.15rem;margin:0;flex:1}
+main{max-width:980px;margin:0 auto;padding:16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.card{background:var(--c);border-radius:var(--r);padding:16px;box-shadow:0 2px 8px #0001;margin-bottom:12px;overflow-wrap:anywhere}
+.menu{border:2px solid var(--b);cursor:pointer;text-align:center;font-weight:600;color:var(--t);font-size:.95rem;margin:0}
+.menu:hover{border-color:var(--a)}.menu span{display:block;font-size:2rem;margin-bottom:6px}
+button,.btn{background:var(--a);color:#fff;border:0;border-radius:10px;padding:9px 14px;font-size:.9rem;cursor:pointer;font-family:inherit}
+button.l{background:var(--b);color:var(--a)}button.d{background:#dc2626}header button{background:#fff3;color:#fff}
+input,textarea,select{width:100%;padding:10px;border:1.5px solid var(--b);border-radius:10px;font:inherit;margin:4px 0 10px;background:#fff;color:var(--t)}
+label{font-size:.85rem;color:var(--m)}
+.bar{height:10px;background:var(--b);border-radius:9px;overflow:hidden;margin:8px 0}.bar i{display:block;height:100%;background:var(--a)}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.sp{flex:1}
+.auth{max-width:380px;margin:8vh auto}
+.msg{color:#dc2626;font-size:.88rem;min-height:1.2em}.ok{color:#059669}
+.sw{width:44px;height:44px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 2px var(--b);cursor:pointer;padding:0}
+.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}.gal img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:12px}
+table{width:100%;border-collapse:collapse;font-size:.9rem}td,th{padding:8px;border-bottom:1px solid var(--b);text-align:left}
+.tag{padding:2px 8px;border-radius:9px;background:var(--b);color:var(--a);font-size:.78rem}
+dialog{border:0;border-radius:var(--r);padding:20px;width:min(440px,92vw);color:var(--t)}dialog::backdrop{background:#0006}
+a{color:var(--a);word-break:break-all}
+#toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--a);color:#fff;padding:10px 18px;border-radius:20px;display:none;z-index:9}
+</style>
+</head>
+<body>
+<div id="app"></div><div id="toast"></div><dialog id="dlg"></dialog>
+<script>
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const uid=()=>Math.random().toString(36).slice(2,10);
+const safeUrl=u=>/^https?:\/\//i.test(u)?u:'#';
+const THEMES={Biru:['#2563eb','#e0ecff','#f2f7ff'],Mawar:['#e11d48','#ffe4ea','#fff5f7'],Zamrud:['#059669','#d9f7ea','#f1fcf7'],Ungu:['#7c3aed','#ece4ff','#f8f5ff'],Jingga:['#ea580c','#ffeadb','#fff7f1'],Tosca:['#0d9488','#d5f5f2','#f0fcfb']};
+const S={progress:{t:'Progres Belajar',w:'admin',f:['title','desc','pct']},links:{t:'Deegizlink',w:'admin',f:['title','url']},library:{t:'Deegiz Library',w:'all',f:['title','desc','url']},custom:{t:'Fitur Tambahan',w:'admin',f:['title','desc']}};
+const FL={title:'Judul',desc:'Keterangan',url:'Link (https://...)',pct:'Progres (0-100%)'};
+let db,me=null,view='home',fails=0,lock=0,idle;
+function load(){try{db=JSON.parse(localStorage.getItem('dg_db')||'null')}catch(e){db=null}db=db||{users:[],progress:[],links:[],library:[],custom:[]}}
+function save(){try{localStorage.setItem('dg_db',JSON.stringify(db))}catch(e){toast('Penyimpanan penuh, hapus data/gambar')}}
+function toast(t){const e=$('#toast');e.textContent=t;e.style.display='block';setTimeout(()=>e.style.display='none',2600)}
+async function hash(p,salt){const k=await crypto.subtle.importKey('raw',new TextEncoder().encode(p),'PBKDF2',false,['deriveBits']);const b=await crypto.subtle.deriveBits({name:'PBKDF2',salt:new TextEncoder().encode(salt),iterations:100000,hash:'SHA-256'},k,256);return[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}
+async function mkUser(u,name,p,role,status){const salt=uid()+uid();return{id:uid(),u,name,salt,hash:await hash(p,salt),role,status,theme:'Biru',notes:'',gallery:[]}}
+function applyTheme(){const t=THEMES[me?.theme]||THEMES.Biru,r=document.documentElement.style;r.setProperty('--a',t[0]);r.setProperty('--b',t[1]);r.setProperty('--bg',t[2])}
+function resetIdle(){clearTimeout(idle);if(me)idle=setTimeout(()=>{logout();toast('Sesi berakhir (tidak aktif)')},15*60*1000)}
+['click','keydown','touchstart'].forEach(e=>addEventListener(e,resetIdle));
+function logout(){me=null;try{sessionStorage.removeItem('dg_s')}catch(e){}view='home';applyTheme();go()}
+function go(v){if(v)view=v;render()}
+
+function authScreen(mode){
+const setup=!db.users.length;
+if(setup)mode='setup';
+const reg=mode==='reg'||mode==='setup';
+$('#app').innerHTML=`<div class="card auth"><h2 style="margin-top:0;color:var(--a)">🎓 Deegiz</h2>
+<p style="color:var(--m)">${setup?'Pengaturan awal: buat akun Admin utama.':reg?'Daftar akun baru. Akun harus disetujui admin sebelum bisa masuk.':'Masuk untuk melanjutkan.'}</p>
+${reg?'<label>Nama lengkap</label><input id="nm" autocomplete="name" maxlength="40">':''}
+<label>Username</label><input id="un" autocomplete="username" maxlength="20" autocapitalize="none">
+<label>Kata sandi ${reg?'(min. 8 karakter)':''}</label><input id="pw" type="password" autocomplete="${reg?'new-password':'current-password'}">
+<div class="msg" id="er"></div>
+<button style="width:100%" id="go">${setup?'Buat Admin':reg?'Daftar Sekarang':'Masuk'}</button>
+${setup?'':`<p style="text-align:center"><a href="#" id="sw">${reg?'Sudah punya akun? Masuk':'Belum punya akun? Daftar sekarang'}</a></p>`}</div>`;
+const er=m=>{$('#er').textContent=m;$('#er').className='msg'};
+if(!setup)$('#sw').onclick=e=>{e.preventDefault();authScreen(reg?'login':'reg')};
+$('#go').onclick=async()=>{
+const u=$('#un').value.trim().toLowerCase(),p=$('#pw').value;
+if(reg){const nm=$('#nm').value.trim();
+if(!/^[a-z0-9_]{3,20}$/.test(u))return er('Username 3-20 karakter: huruf kecil, angka, _');
+if(p.length<8)return er('Kata sandi minimal 8 karakter');
+if(!nm)return er('Nama wajib diisi');
+if(db.users.some(x=>x.u===u))return er('Username sudah dipakai');
+const adm=setup;db.users.push(await mkUser(u,nm,p,adm?'admin':'member',adm?'approved':'pending'));save();
+if(adm){toast('Admin dibuat, silakan masuk');return authScreen('login')}
+authScreen('login');setTimeout(()=>{$('#er').textContent='Pendaftaran terkirim. Tunggu persetujuan admin.';$('#er').className='msg ok'},0);return}
+if(Date.now()<lock)return er('Terlalu banyak percobaan. Coba lagi sebentar.');
+const x=db.users.find(z=>z.u===u);
+if(!x||await hash(p,x.salt)!==x.hash){if(++fails>=5){lock=Date.now()+30000;fails=0}return er('Username atau kata sandi salah')}
+if(x.status==='pending')return er('Akun menunggu persetujuan admin');
+if(x.status!=='approved')return er('Akun ditolak/dinonaktifkan');
+fails=0;me=x;try{sessionStorage.setItem('dg_s',x.id)}catch(e){}applyTheme();resetIdle();view='home';render()}}
+
+function dlg(title,fields,vals,cb){
+const d=$('#dlg');d.innerHTML=`<h3 style="margin-top:0">${esc(title)}</h3>`+fields.map(f=>`<label>${FL[f]||f}</label>${f==='desc'?`<textarea id="f_${f}" rows="3">${esc(vals[f])}</textarea>`:`<input id="f_${f}" type="${f==='pct'?'number':'text'}" ${f==='pct'?'min=0 max=100':''} value="${esc(vals[f])}">`}`).join('')+`<div class="row"><button id="ok">Simpan</button><button class="l" id="cx">Batal</button></div>`;
+d.showModal();$('#cx').onclick=()=>d.close();
+$('#ok').onclick=()=>{const o={};fields.forEach(f=>o[f]=$('#f_'+f).value.trim());
+if(!o.title&&fields.includes('title'))return toast('Judul wajib diisi');
+if(o.url&&!/^https?:\/\//i.test(o.url))return toast('Link harus diawali http:// atau https://');
+if('pct'in o)o.pct=Math.max(0,Math.min(100,+o.pct||0));
+cb(o);d.close()}}
+
+const isAdm=()=>me.role==='admin';
+const canAdd=k=>S[k].w==='all'||isAdm();
+const canEdit=(k,it)=>isAdm()||(S[k].w==='all'&&it.o===me.id);
+function addItem(k){dlg('Tambah '+S[k].t,S[k].f,{pct:0},o=>{db[k].push({id:uid(),o:me.id,...o});save();render()})}
+function editItem(k,id){const it=db[k].find(x=>x.id===id);if(!it||!canEdit(k,it))return;dlg('Edit '+S[k].t,S[k].f,it,o=>{Object.assign(it,o);save();render()})}
+function delItem(k,id){const it=db[k].find(x=>x.id===id);if(!it||!canEdit(k,it)||!confirm('Hapus item ini?'))return;db[k]=db[k].filter(x=>x.id!==id);save();render()}
+
+function section(k,title){
+const items=db[k];
+return`<div class="row"><h2 class="sp">${title||S[k].t}</h2>${canAdd(k)?`<button onclick="addItem('${k}')">＋ Tambah</button>`:''}</div>
+${S[k].w==='admin'&&!isAdm()?'<p style="color:var(--m)">Hanya admin yang dapat menambah/mengubah bagian ini.</p>':''}
+${items.length?items.map(it=>{const au=db.users.find(u=>u.id===it.o);return`<div class="card"><b>${esc(it.title)}</b>
+${it.pct!==undefined?`<div class="bar"><i style="width:${+it.pct}%"></i></div><small>${+it.pct}% selesai</small>`:''}
+${it.desc?`<p>${esc(it.desc)}</p>`:''}${it.url?`<p><a href="${esc(safeUrl(it.url))}" target="_blank" rel="noopener noreferrer">🔗 ${esc(it.url)}</a></p>`:''}
+${k==='library'?`<small style="color:var(--m)">oleh ${esc(au?.name||'-')}</small>`:''}
+${canEdit(k,it)?`<div class="row"><button class="l" onclick="editItem('${k}','${it.id}')">Edit</button><button class="d" onclick="delItem('${k}','${it.id}')">Hapus</button></div>`:''}</div>`}).join(''):'<div class="card" style="color:var(--m)">Belum ada data.</div>'}`}
+
+function gallery(){return`<div class="row"><h2 class="sp">Gallery Anda</h2><button onclick="$('#gf').click()">＋ Tambah Foto</button><input id="gf" type="file" accept="image/*" hidden onchange="addPhoto(this)"></div>
+${me.gallery.length?`<div class="gal">${me.gallery.map(g=>`<div class="card" style="padding:8px;margin:0"><img src="${esc(g.src)}" alt="${esc(g.cap)}"><small>${esc(g.cap)}</small><div class="row"><button class="l" onclick="capPhoto('${g.id}')">Edit</button><button class="d" onclick="delPhoto('${g.id}')">Hapus</button></div></div>`).join('')}</div>`:'<div class="card" style="color:var(--m)">Belum ada foto.</div>'}`}
+function addPhoto(inp){const f=inp.files[0];if(!f||!f.type.startsWith('image/'))return;const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const s=Math.min(1,800/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=im.width*s;c.height=im.height*s;c.getContext('2d').drawImage(im,0,0,c.width,c.height);me.gallery.push({id:uid(),src:c.toDataURL('image/jpeg',.7),cap:f.name.slice(0,40)});save();render()};im.src=r.result};r.readAsDataURL(f)}
+function capPhoto(id){const g=me.gallery.find(x=>x.id===id);dlg('Edit Foto',['title'],{title:g.cap},o=>{g.cap=o.title;save();render()})}
+function delPhoto(id){if(confirm('Hapus foto?')){me.gallery=me.gallery.filter(x=>x.id!==id);save();render()}}
+
+function notes(){return`<h2>Catatan & Simpan</h2><div class="card"><textarea id="nt" rows="12" placeholder="Tulis catatan Anda...">${esc(me.notes)}</textarea><div class="row"><button onclick="me.notes=$('#nt').value;save();toast('Catatan tersimpan ✓')">💾 Simpan</button><small style="color:var(--m)">Hanya Anda yang dapat melihat catatan ini.</small></div></div>`}
+
+function members(){if(!isAdm())return'';const u=db.users;
+const st={approved:'Aktif',pending:'Menunggu',rejected:'Ditolak'};
+return`<h2>Daftar Member</h2><div class="grid" style="margin-bottom:12px"><div class="card menu"><b style="font-size:1.6rem">${u.length}</b><br>Total akun</div><div class="card menu"><b style="font-size:1.6rem">${u.filter(x=>x.status==='approved').length}</b><br>Aktif</div><div class="card menu"><b style="font-size:1.6rem">${u.filter(x=>x.status==='pending').length}</b><br>Menunggu</div></div>
+<div class="card" style="overflow-x:auto"><table><tr><th>Username</th><th>Nama</th><th>Status</th><th>Aksi</th></tr>${u.map(x=>`<tr><td>${esc(x.u)}</td><td>${esc(x.name)}${x.role==='admin'?' <span class="tag">admin</span>':''}</td><td><span class="tag">${st[x.status]||x.status}</span></td><td>${x.id===me.id?'-':`<div class="row">${x.status!=='approved'?`<button onclick="setSt('${x.id}','approved')">Setujui</button>`:`<button class="l" onclick="setSt('${x.id}','rejected')">Nonaktifkan</button>`}<button class="d" onclick="delUser('${x.id}')">Hapus</button></div>`}</td></tr>`).join('')}</table></div>`}
+function setSt(id,s){if(!isAdm())return;db.users.find(x=>x.id===id).status=s;save();render()}
+function delUser(id){if(!isAdm()||!confirm('Hapus akun ini?'))return;db.users=db.users.filter(x=>x.id!==id);save();render()}
+
+function themes(){return`<h2>Tema Warna</h2><div class="card"><div class="row">${Object.entries(THEMES).map(([n,c])=>`<div style="text-align:center"><button class="sw" style="background:${c[0]}" onclick="setTheme('${n}')" aria-label="${n}"></button><br><small>${n}</small></div>`).join('')}</div></div>`}
+function setTheme(n){me.theme=n;save();applyTheme();render()}
+
+function pass(){return`<h2>Ubah Kata Sandi</h2><div class="card" style="max-width:400px"><label>Sandi lama</label><input id="p0" type="password" autocomplete="current-password"><label>Sandi baru (min. 8)</label><input id="p1" type="password" autocomplete="new-password"><label>Ulangi sandi baru</label><input id="p2" type="password" autocomplete="new-password"><div class="msg" id="er"></div><button onclick="chPass()">Simpan Sandi</button></div>`}
+async function chPass(){const e=m=>$('#er').textContent=m,p0=$('#p0').value,p1=$('#p1').value;
+if(await hash(p0,me.salt)!==me.hash)return e('Sandi lama salah');if(p1.length<8)return e('Sandi baru minimal 8 karakter');if(p1!==$('#p2').value)return e('Konfirmasi tidak cocok');
+me.salt=uid()+uid();me.hash=await hash(p1,me.salt);save();toast('Sandi berhasil diubah ✓');go('home')}
+
+function render(){
+if(!me)return authScreen('login');
+const M=[['📘','Modul Pembelajaran','progress'],['📈','Progres Belajar','progress'],['🔗','Deegizlink','links'],['📚','Deegiz Library','library'],['🖼️','Gallery Anda','gallery'],['📝','Catatan & Simpan','notes'],['🧩','Fitur Tambahan','custom'],['🎨','Tema','theme'],['🔑','Ubah Sandi','pass']];
+if(isAdm())M.splice(7,0,['👥','Member','members']);
+let body;
+if(view==='home')body=`<p>Halo, <b>${esc(me.name)}</b> <span class="tag">${me.role}</span></p><div class="grid">${M.map(m=>`<div class="card menu" onclick="go('${m[2]}')"><span>${m[0]}</span>${m[1]}</div>`).join('')}</div>`;
+else body=`<button class="l" onclick="go('home')" style="margin-bottom:12px">← Kembali</button>`+({progress:()=>section('progress'),links:()=>section('links'),library:()=>section('library'),custom:()=>section('custom'),gallery,notes,members,theme:themes,pass}[view]||(()=>''))();
+$('#app').innerHTML=`<header><h1>🎓 Deegiz</h1><button onclick="go('home')">Menu</button><button onclick="logout()">Keluar</button></header><main>${body}</main>`}
+
+load();
+try{const s=sessionStorage.getItem('dg_s');me=db.users.find(x=>x.id===s&&x.status==='approved')||null}catch(e){}
+applyTheme();resetIdle();render();
+</script>
+</body>
+</html>
