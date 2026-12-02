@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DEEGIZ HUB</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<style>
+  :root{ --main:#22C55E; --bg:#0B0F0C; --card:#171D19; --card2:#1E2621; --text:#fff; --sub:#9CA3AF; }
+  body{ background:var(--bg); color:var(--text); font-family:system-ui; }
+  .card{ background:var(--card); border:1px solid #2A332E; }
+  .card:hover{ border-color:var(--main); }
+  .theme-dot{ width:28px; height:28px; border-radius:9999px; cursor:pointer; border:2px solid #fff; }
+  .nav-active{ background:#1A2E22; color:#22C55E; border-left:3px solid #22C55E; }
+  ::-webkit-scrollbar{ display:none; }
+</style>
+</head>
+<body>
+
+<!-- ===== 1. LOGIN ===== -->
+<div id="authBox" class="min-h-screen flex items-center justify-center p-4">
+  <div class="w-full max-w-md card p-6 rounded-3xl">
+    <h1 class="text-3xl font-black text-center">DEEGIZ <span class="text-green-400">HUB</span></h1>
+    <p class="text-center text-zinc-400 text-sm mt-1 mb-5">Member Area Premium</p>
+    <div class="flex bg-zinc-800 rounded-full p-1 mb-4">
+      <button id="tabLogin" onclick="switchTab('login')" class="flex-1 py-2 rounded-full bg-green-500 text-black font-bold">Login</button>
+      <button id="tabRegister" onclick="switchTab('register')" class="flex-1 py-2 rounded-full text-zinc-300 font-bold">Daftar Sekarang</button>
+    </div>
+    <input id="username" type="text" placeholder="Username" class="w-full mb-3 p-3 rounded-xl bg-zinc-800 border border-zinc-700 outline-none hidden">
+    <input id="email" type="email" placeholder="Email" class="w-full mb-3 p-3 rounded-xl bg-zinc-800 border border-zinc-700 outline-none">
+    <input id="phone" type="tel" placeholder="Nomor WA: 62812..." class="w-full mb-3 p-3 rounded-xl bg-zinc-800 border border-zinc-700 outline-none hidden">
+    <input id="password" type="password" placeholder="Kata Sandi" class="w-full mb-3 p-3 rounded-xl bg-zinc-800 border border-zinc-700 outline-none">
+    <input id="confirmPass" type="password" placeholder="Ulang Kata Sandi" class="w-full mb-3 p-3 rounded-xl bg-zinc-800 border border-zinc-700 outline-none hidden">
+    <input id="codeInput" type="text" placeholder="Kode Member: DEEGIZ-2026" class="w-full mb-4 p-3 rounded-xl bg-zinc-800 border border-zinc-700 outline-none hidden">
+    <button onclick="handleAuth()" id="authBtn" class="w-full bg-green-500 text-black font-bold py-3 rounded-xl">MASUK</button>
+    <p id="errorMsg" class="text-red-400 text-sm text-center mt-3"></p>
+    <p id="successMsg" class="text-green-400 text-sm text-center mt-3"></p>
+    <p class="text-center text-xs text-zinc-500 mt-3">Kode Daftar: <b class="text-green-400">DEEGIZ-2026</b></p>
+  </div>
+</div>
+
+<!-- ===== 2. LAYOUT SEPERTI GAMBAR ===== -->
+<div id="appBox" class="hidden min-h-screen">
+  <div class="md:flex">
+    <!-- SIDEBAR -->
+    <div class="w-[240px] bg-[#101410] border-r border-zinc-800 p-4 hidden md:flex flex-col fixed h-full z-20">
+      <div class="flex items-center gap-2 mb-5">
+        <div class="w-9 h-9 bg-green-500 rounded-lg flex items-center justify-center font-black text-black text-xl">D</div>
+        <div><p class="font-black leading-none text-sm">DEEGIZ</p><p class="text-[10px] text-green-400 font-bold tracking-widest">MEMBER HUB</p></div>
+        <span class="ml-auto text-zinc-500 text-xs border border-zinc-700 px-1.5 py-0.5 rounded">K</span>
+      </div>
+      <button onclick="openAdd('kontribusi')" class="w-full bg-green-900/40 border border-green-500/40 text-green-300 font-bold py-2.5 rounded-xl text-sm mb-5">✦ Kontribusi</button>
+      <p class="text-[10px] font-bold text-zinc-500 tracking-widest mb-2">NAVIGASI UTAMA</p>
+      <button onclick="showSection('home')" id="nav-home" class="nav-active text-left px-3 py-2.5 rounded-lg text-sm font-bold">🏠 &nbsp;Home</button>
+      <button onclick="showSection('modul')" id="nav-modul" class="text-left px-3 py-2.5 rounded-lg text-sm text-zinc-300">◎ &nbsp;Modul Pembelajaran</button>
+      <button onclick="showSection('catatan')" id="nav-catatan" class="text-left px-3 py-2.5 rounded-lg text-sm text-zinc-300">🔖 &nbsp;Catatan & Simpan</button>
+      <p class="text-[10px] font-bold text-zinc-500 tracking-widest mt-5 mb-2">EKOSISTEM & PROGRES</p>
+      <button onclick="showSection('link')" id="nav-link" class="text-left px-3 py-2.5 rounded-lg text-sm text-zinc-300">🔗 &nbsp;DeegizLink</button>
+      <button onclick="showSection('library')" id="nav-library" class="text-left px-3 py-2.5 rounded-lg text-sm text-zinc-300">🧩 &nbsp;Deegiz Library</button>
+      <button onclick="showSection('gallery')" id="nav-gallery" class="text-left px-3 py-2.5 rounded-lg text-sm text-zinc-300">🖼️ &nbsp;Deegiz Gallery</button>
+      <button onclick="showSection('progres')" id="nav-progres" class="text-left px-3 py-2.5 rounded-lg text-sm text-zinc-300">📊 &nbsp;Progres Belajar</button>
+      <button onclick="showSection('testi')" id="nav-testi" class="text-left px-3 py-2.5 rounded-lg text-sm text-zinc-300">⭐ &nbsp;Testimoni</button>
+      <button onclick="showSection('n8n')" id="nav-n8n" class="text-left px-3 py-2.5 rounded-lg text-sm text-zinc-300">⚡ &nbsp;N8N Automation</button>
+      <div id="adminMenu" class="hidden">
+        <p class="text-[10px] font-bold text-red-400 tracking-widest mt-5 mb-2">KHUSUS ADMIN</p>
+        <button onclick="showSection('member')" class="w-full text-left px-3 py-2.5 rounded-lg text-sm bg-red-900/20 text-red-300 font-bold">👥 Data Member (<span id="memberCountDesk">0</span>)</button>
+        <button onclick="showSection('adminPanel')" class="w-full text-left px-3 py-2.5 rounded-lg text-sm bg-yellow-900/20 text-yellow-300 font-bold mt-1">⚙️ Kelola Fitur & Tema</button>
+      </div>
+      <div class="mt-auto border-t border-zinc-800 pt-3">
+        <div class="flex items-center gap-2">
+          <div class="w-9 h-9 bg-zinc-700 rounded-full flex items-center justify-center text-sm">👤</div>
+          <div class="flex-1"><p id="sideName" class="font-bold text-sm leading-none">Member</p><p class="text-xs text-zinc-500">Edit Profil</p></div>
+          <button onclick="showSection('profil')" title="Ganti Tema & Sandi">☀️</button>
+          <button onclick="handleLogout()">↪</button>
+        </div>
+        <div class="flex gap-2 mt-3">
+          <div onclick="setTheme('#22C55E','#0B0F0C','#171D19')" class="theme-dot" style="background:#22C55E"></div>
+          <div onclick="setTheme('#2563EB','#0B1220','#17202F')" class="theme-dot" style="background:#2563EB"></div>
+          <div onclick="setTheme('#F59E0B','#1A1405','#26200F')" class="theme-dot" style="background:#F59E0B"></div>
+          <div onclick="setTheme('#A855F7','#150B1F','#241630')" class="theme-dot" style="background:#A855F7"></div>
+          <div onclick="setTheme('#EC4899','#1F0B16','#2A1420')" class="theme-dot" style="background:#EC4899"></div>
+        </div>
+        <p class="text-[10px] text-zinc-500 mt-1">Tema bisa diubah Admin & Member</p>
+      </div>
+    </div>
+
+    <!-- MAIN -->
+    <div class="flex-1 md:ml-[240px] pb-24 md:pb-10">
+      <!-- HEADER ATAS -->
+      <div class="sticky top-0 z-10 p-4 flex items-center gap-3 border-b border-zinc-800" style="background:var(--bg)">
+        <div class="md:hidden w-9 h-9 bg-green-500 rounded-lg flex items-center justify-center font-black text-black">D</div>
+        <div class="flex-1"><p class="text-[10px] text-zinc-500 tracking-widest">DEEGIZ MEMBER HUB</p><p class="font-bold text-sm" id="pageTitle">Home</p></div>
+        <div class="hidden md:flex items-center bg-zinc-800/80 rounded-full px-3 py-1.5 w-64"><span class="text-sm">🔍</span><input placeholder="Cari materi..." class="bg-transparent outline-none text-sm ml-2 w-full placeholder:text-zinc-500" oninput="searchAll(this.value)"><span class="text-[10px] bg-zinc-700 px-1.5 py-0.5 rounded">Ctrl K</span></div>
+        <button class="text-lg">🔖</button>
+        <button onclick="showSection('profil')" class="text-lg">☀️</button>
+        <button onclick="showSection('profil')" class="flex items-center gap-2"><span class="w-8 h-8 bg-zinc-700 rounded-full flex items-center justify-center">👤</span><span class="hidden md:block text-left leading-none"><span id="topName" class="font-bold text-sm block">Member</span><span class="text-[10px] text-zinc-500">Edit Profil</span></span></button>
+        <button onclick="handleLogout()">↪</button>
+      </div>
+
+      <!-- HOME - PERSIS GAMBAR -->
+      <div id="sec-home" class="p-4 md:p-8 max-w-6xl mx-auto">
+        <h1 class="text-3xl md:text-5xl font-black text-center">Selamat Datang, <span id="userName">Member</span>!</h1>
+        <p class="text-center text-zinc-400 mt-2 text-sm md:text-base">Mau belajar atau praktik membuat web app AI apa hari ini?</p>
+        <div class="max-w-2xl mx-auto mt-6 flex items-center bg-zinc-800/80 rounded-full px-4 py-3"><span>🔍</span><input id="searchInput" oninput="searchAll(this.value)" placeholder="Cari materi video, modul, catatan, atau Deegiz Library..." class="bg-transparent outline-none text-sm ml-2 w-full placeholder:text-zinc-500"><span class="text-[10px] bg-zinc-700 px-2 py-1 rounded">Ctrl K</span></div>
+
+        <!-- 8 CARD -->
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 mt-6">
+          <button onclick="showSection('modul')" class="card p-4 rounded-2xl text-left flex items-center gap-3"><span class="w-10 h-10 bg-blue-900/40 rounded-xl flex items-center justify-center">🖥️</span><span class="flex-1 text-left"><span class="font-bold text-sm block">Modul Belajar</span><span class="text-xs text-zinc-500">Video Kurikulum</span></span><span class="text-zinc-600">›</span></button>
+          <button onclick="showSection('library')" class="card p-4 rounded-2xl text-left flex items-center gap-3"><span class="w-10 h-10 bg-green-900/40 rounded-xl flex items-center justify-center">🧩</span><span class="flex-1 text-left"><span class="font-bold text-sm block">Deegiz Library</span><span class="text-xs text-zinc-500" id="libCount">0 Komponen UI</span></span><span class="text-zinc-600">›</span></button>
+          <button onclick="showSection('catatan')" class="card p-4 rounded-2xl text-left flex items-center gap-3"><span class="w-10 h-10 bg-red-900/40 rounded-xl flex items-center justify-center">📝</span><span class="flex-1 text-left"><span class="font-bold text-sm block">Catatan Saya</span><span class="text-xs text-zinc-500">Catatan & Link</span></span><span class="text-zinc-600">›</span></button>
+          <button onclick="showSection('link')" class="card p-4 rounded-2xl text-left flex items-center gap-3"><span class="w-10 h-10 bg-teal-900/40 rounded-xl flex items-center justify-center">🔗</span><span class="flex-1 text-left"><span class="font-bold text-sm block">DeegizLink</span><span class="text-xs text-zinc-500">Resource & File</span></span><span class="text-zinc-600">›</span></button>
+          <button onclick="showSection('gallery')" class="card p-4 rounded-2xl text-left flex items-center gap-3"><span class="w-10 h-10 bg-purple-900/40 rounded-xl flex items-center justify-center">🖼️</span><span class="flex-1 text-left"><span class="font-bold text-sm block">DeegizGallery</span><span class="text-xs text-zinc-500">Karya Member</span></span><span class="text-zinc-600">›</span></button>
+          <button onclick="showSection('progres')" class="card p-4 rounded-2xl text-left flex items-center gap-3"><span class="w-10 h-10 bg-blue-900/40 rounded-xl flex items-center justify-center">📊</span><span class="flex-1 text-left"><span class="font-bold text-sm block">Progres Belajar</span><span class="text-xs text-zinc-500">Roadmap & Streak</span></span><span class="text-zinc-600">›</span></button>
+          <button onclick="showSection('testi')" class="card p-4 rounded-2xl text-left flex items-center gap-3"><span class="w-10 h-10 bg-yellow-900/40 rounded-xl flex items-center justify-center">⭐</span><span class="flex-1 text-left"><span class="font-bold text-sm block">Testimoni</span><span class="text-xs text-zinc-500">Cerita Member</span></span><span class="text-zinc-600">›</span></button>
+          <a href="https://wa.me/628123456789" target="_blank" class="card p-4 rounded-2xl text-left flex items-center gap-3"><span class="w-10 h-10 bg-green-900/40 rounded-xl flex items-center justify-center">🎧</span><span class="flex-1 text-left"><span class="font-bold text-sm block">Kontak Admin</span><span class="text-xs text-zinc-500">Chat WhatsApp</span></span><span class="text-zinc-600">›</span></a>
+        </div>
+
+        <!-- MODUL REKOMENDASI -->
+        <div class="flex flex-wrap items-center justify-between gap-3 mt-8 mb-4">
+          <h2 class="font-black text-xl flex items-center gap-2">Modul Rekomendasi Utama <span class="text-[10px] bg-green-900/40 text-green-300 px-2 py-1 rounded-full border border-green-500/30">MULAI DARI SINI</span></h2>
+          <div class="flex items-center gap-2"><span id="adminAddModulHome" class="hidden"><button onclick="openAdd('modul')" class="bg-green-500 text-black text-xs font-bold px-4 py-2 rounded-full">+ Tambah Modul (Admin)</button></span><button class="text-xs bg-zinc-800 px-3 py-2 rounded-full flex items-center gap-2">▶ Lanjut: EP4: Deploy Apps Script dari Gemin... <span class="w-20 h-1.5 bg-zinc-700 rounded-full overflow-hidden inline-block"><span class="block h-full bg-green-500" style="width:45%"></span></span> 45% (22/49)</button></div>
+        </div>
+        <div id="modulListHome" class="grid md:grid-cols-2 gap-4"></div>
+        <div id="searchResult" class="hidden mt-4 card p-4 rounded-2xl"><p class="font-bold mb-2">Hasil Pencarian:</p><div id="searchList"></div></div>
+      </div>
+
+      <!-- SECTION LAIN -->
+      <div id="sec-modul" class="hidden p-4 md:p-8 max-w-6xl mx-auto"><h2 class="text-2xl font-black">📚 Modul Pembelajaran</h2><p class="text-zinc-400 text-sm">Klik modul untuk masuk ke Progres Belajar.</p><div id="modulList" class="grid md:grid-cols-2 gap-4 mt-4"></div></div>
+      <div id="sec-progres" class="hidden p-4 md:p-8 max-w-6xl mx-auto"><div class="flex justify-between items-center"><h2 class="text-2xl font-black">📈 Progres Belajar</h2><span id="adminAddProgres" class="hidden"><button onclick="openAdd('progres')" class="bg-green-500 text-black text-xs font-bold px-4 py-2 rounded-full">+ Tambah Progres (Admin)</button></span></div><p class="text-zinc-400 text-sm mt-1">Hanya Admin yang bisa tambah / edit progres. Member hanya melihat.</p><div id="progresList" class="grid gap-3 mt-4"></div></div>
+      <div id="sec-link" class="hidden p-4 md:p-8 max-w-6xl mx-auto"><div class="flex justify-between items-center"><h2 class="text-2xl font-black">🔗 DeegizLink</h2><span id="adminAddLink" class="hidden"><button onclick="openAdd('link')" class="bg-green-500 text-black text-xs font-bold px-4 py-2 rounded-full">+ Tambah Link (Admin)</button></span></div><div id="linkList" class="grid gap-3 mt-4"></div></div>
+      <div id="sec-library" class="hidden p-4 md:p-8 max-w-6xl mx-auto"><div class="flex justify-between items-center"><h2 class="text-2xl font-black">🧩 Deegiz Library</h2><button onclick="openAdd('library')" class="bg-green-500 text-black text-xs font-bold px-4 py-2 rounded-full">+ Tambah Library</button></div><p class="text-zinc-400 text-sm">Bisa ditambah Admin & Member.</p><div id="libraryList" class="grid gap-3 mt-4"></div></div>
+      <div id="sec-gallery" class="hidden p-4 md:p-8 max-w-6xl mx-auto"><div class="flex justify-between items-center"><h2 class="text-2xl font-black">🖼️ Deegiz Gallery</h2><button onclick="openAdd('gallery')" class="bg-green-500 text-black text-xs font-bold px-4 py-2 rounded-full">+ Tambah Karya</button></div><p class="text-zinc-400 text-sm">Karya per akun. Member hanya lihat miliknya, Admin lihat semua.</p><div id="galleryList" class="grid grid-cols-2 gap-3 mt-4"></div></div>
+      <div id="sec-catatan" class="hidden p-4 md:p-8 max-w-6xl mx-auto"><div class="flex justify-between items-center"><h2 class="text-2xl font-black">📝 Catatan & Simpan</h2><button onclick="openAdd('catatan')" class="bg-green-500 text-black text-xs font-bold px-4 py-2 rounded-full">+ Catatan Baru</button></div><p class="text-zinc-400 text-sm">Privat per akun, hanya kamu & Admin.</p><div id="catatanList" class="grid gap-3 mt-4"></div></div>
+      <div id="sec-testi" class="hidden p-4 md:p-8 max-w-6xl mx-auto"><h2 class="text-2xl font-black">⭐ Testimoni</h2><div id="testiList" class="grid gap-3 mt-4"></div><button onclick="openAdd('testi')" class="bg-green-500 text-black text-xs font-bold px-4 py-2 rounded-full mt-4">+ Tambah Testimoni</button></div>
+      <div id="sec-n8n" class="hidden p-4 md:p-8 max-w-6xl mx-auto"><h2 class="text-2xl font-black">⚡ N8N Automation</h2><div class="card p-5 rounded-2xl mt-4"><p class="text-sm text-zinc-400">Webhook Aktif:</p><p id="n8nUrlView" class="font-bold break-all">Belum disetting Admin</p></div><div id="n8nEdit" class="hidden card p-5 rounded-2xl mt-4 border border-yellow-500/40"><p class="font-bold">Edit N8N (Admin Saja)</p><input id="n8nInput" placeholder="https://namamu.app.n8n.cloud/webhook/deegiz-daftar" class="w-full mt-2 p-3 rounded-xl bg-zinc-800 border border-zinc-700 outline-none"><button onclick="saveN8n()" class="bg-green-500 text-black font-bold px-5 py-2 rounded-xl mt-3">Simpan N8N</button></div></div>
+      <div id="sec-profil" class="hidden p-4 md:p-8 max-w-3xl mx-auto"><h2 class="text-2xl font-black">👤 Profil & Sandi</h2><div class="card p-5 rounded-2xl mt-4"><p class="text-sm text-zinc-400">Username</p><p id="profilUser" class="font-bold">@username</p><p class="text-sm text-zinc-400 mt-2">Email</p><p id="profilEmail" class="font-bold">email</p><p class="text-sm text-zinc-400 mt-2">Nomor WA</p><p id="profilPhone" class="font-bold">-</p><p class="text-sm text-zinc-400 mt-2">Role</p><p id="profilRole" class="font-bold">MEMBER</p></div><div class="card p-5 rounded-2xl mt-4"><p class="font-bold">🎨 Ubah Tema</p><div class="flex gap-2 mt-3"><div onclick="setTheme('#22C55E','#0B0F0C','#171D19')" class="theme-dot" style="background:#22C55E"></div><div onclick="setTheme('#2563EB','#0B1220','#17202F')" class="theme-dot" style="background:#2563EB"></div><div onclick="setTheme('#F59E0B','#1A1405','#26200F')" class="theme-dot" style="background:#F59E0B"></div><div onclick="setTheme('#A855F7','#150B1F','#241630')" class="theme-dot" style="background:#A855F7"></div></div></div><div class="card p-5 rounded-2xl mt-4"><p class="font-bold">🔐 Ubah Kata Sandi Sendiri</p><input id="newPass" type="password" placeholder="Sandi Baru (min 6 karakter)" class="w-full mt-3 p-3 rounded-xl bg-zinc-800 border border-zinc-700 outline-none"><input id="newPass2" type="password" placeholder="Ulang Sandi Baru" class="w-full mt-2 p-3 rounded-xl bg-zinc-800 border border-zinc-700 outline-none"><button onclick="changePassword()" class="bg-green-500 text-black font-bold px-5 py-2 rounded-xl mt-3">Simpan Sandi Baru</button><p id="passMsg" class="text-sm mt-2"></p></div></div>
+      <div id="sec-member" class="hidden p-4 md:p-8 max-w-6xl mx-auto"><h2 class="text-2xl font-black">👥 Data Member (Admin Saja)</h2><p class="text-zinc-400 text-sm">Total Member: <b id="memberCount">0</b></p><div id="memberList" class="grid gap-3 mt-4"></div></div>
+      <div id="sec-adminPanel" class="hidden p-4 md:p-8 max-w-6xl mx-auto"><h2 class="text-2xl font-black">⚙️ Kelola Fitur & Tema (Admin Saja)</h2><div class="card p-5 rounded-2xl mt-4"><p class="font-bold">🎨 Tema Global</p><div class="flex gap-2 mt-3"><div onclick="setTheme('#22C55E','#0B0F0C','#171D19')" class="theme-dot" style="background:#22C55E"></div><div onclick="setTheme('#2563EB','#0B1220','#17202F')" class="theme-dot" style="background:#2563EB"></div><div onclick="setTheme('#F59E0B','#1A1405','#26200F')" class="theme-dot" style="background:#F59E0B"></div><div onclick="setTheme('#A855F7','#150B1F','#241630')" class="theme-dot" style="background:#A855F7"></div></div></div><div class="card p-5 rounded-2xl mt-4"><p class="font-bold">⚡ Webhook N8N</p><input id="n8nInput2" placeholder="Link Webhook N8N" class="w-full mt-2 p-3 rounded-xl bg-zinc-800 border border-zinc-700 outline-none"><button onclick="saveN8n2()" class="bg-green-500 text-black font-bold px-5 py-2 rounded-xl mt-3">Simpan</button></div></div>
+    </div>
+  </div>
+</div>
+
+<!-- BOTTOM NAV HP -->
+<div id="bottomNav" class="hidden fixed bottom-0 left-0 right-0 bg-[#101410] border-t border-zinc-800 justify-around py-2 md:hidden z-50">
+  <button onclick="showSection('home')" class="text-center"><p class="text-xl">🏠</p><p class="text-[10px]">Home</p></button>
+  <button onclick="showSection('modul')" class="text-center"><p class="text-xl">📚</p><p class="text-[10px]">Modul</p></button>
+  <button onclick="showSection('progres')" class="text-center"><p class="text-xl">📈</p><p class="text-[10px]">Progres</p></button>
+  <button onclick="showSection('library')" class="text-center"><p class="text-xl">🧩</p><p class="text-[10px]">Library</p></button>
+  <button onclick="showSection('profil')" class="text-center"><p class="text-xl">👤</p><p class="text-[10px]">Profil</p></button>
+</div>
+
+<!-- MODAL -->
+<div id="modal" class="hidden fixed inset-0 bg-black/70 flex items-center justify-center p-4 z-[100]">
+  <div class="bg-zinc-900 w-full max-w-md p-5 rounded-3xl border border-zinc-700">
+    <div class="flex justify-between"><h3 id="modalTitle" class="font-black text-lg">Tambah</h3><button onclick="closeModal()">✕</button></div>
+    <input id="fTitle" placeholder="Judul" class="w-full mt-3 p-3 rounded-xl bg-zinc-800 border border-zinc-700 outline-none">
+    <textarea id="fDesc" placeholder="Deskripsi / Isi..." class="w-full mt-2 p-3 rounded-xl bg-zinc-800 border border-zinc-700 outline-none"></textarea>
+    <input id="fLink" placeholder="Link (opsional)" class="w-full mt-2 p-3 rounded-xl bg-zinc-800 border border-zinc-700 outline-none">
+    <button onclick="saveData()" class="w-full bg-green-500 text-black font-bold py-3 rounded-xl mt-3">Simpan</button>
+  </div>
+</div>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
+import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, signOut, onAuthStateChanged, updatePassword } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js";
+import { getFirestore, doc, setDoc, getDoc, collection, addDoc, getDocs, deleteDoc, query, where } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyCT64wZbzzyIL2xw-uRKbVFqKqTa4IJv_c",
+  authDomain: "deegiz-hub.firebaseapp.com",
+  projectId: "deegiz-hub",
+  storageBucket: "deegiz-hub.firebasestorage.app",
+  messagingSenderId: "644103511194",
+  appId: "1:644103511194:web:d33ea96224386635c95323",
+  measurementId: "G-DKPV99L252"
+};
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getFirestore(app);
+
+let mode="login", currentUser=null, currentRole="member", currentUsername="", currentEmail="", currentPhone="", modalType="", n8nWebhook="", allData=[];
+
+window.switchTab=function(m){
+  mode=m;
+  document.getElementById("tabLogin").className=m==="login"?"flex-1 py-2 rounded-full bg-green-500 text-black font-bold":"flex-1 py-2 rounded-full text-zinc-300 font-bold";
+  document.getElementById("tabRegister").className=m==="register"?"flex-1 py-2 rounded-full bg-green-500 text-black font-bold":"flex-1 py-2 rounded-full text-zinc-300 font-bold";
+  document.getElementById("authBtn").innerText=m==="login"?"MASUK":"DAFTAR SEKARANG";
+  ["username","phone","confirmPass","codeInput"].forEach(id=>document.getElementById(id).classList.toggle("hidden",m==="login"));
+};
+window.setTheme=async function(main,bg,card){
+  document.documentElement.style.setProperty("--main",main);
+  document.documentElement.style.setProperty("--bg",bg);
+  document.documentElement.style.setProperty("--card",card);
+  localStorage.setItem("deegizTheme",JSON.stringify({main,bg,card}));
+  if(currentRole==="admin"){ try{ await setDoc(doc(db,"settings","theme"),{main,bg,card}); }catch(e){} }
+};
+window.handleAuth=async function(){
+  const username=document.getElementById("username").value.trim();
+  const email=document.getElementById("email").value.trim();
+  const phone=document.getElementById("phone").value.trim();
+  const pass=document.getElementById("password").value;
+  const pass2=document.getElementById("confirmPass").value;
+  const code=document.getElementById("codeInput").value.trim();
+  const err=document.getElementById("errorMsg"), ok=document.getElementById("successMsg");
+  err.innerText=""; ok.innerText="";
+  if(!email||!pass){ err.innerText="Isi email & sandi!"; return; }
+  try{
+    if(mode==="register"){
+      if(!username){ err.innerText="Isi username!"; return; }
+      if(!phone){ err.innerText="Isi Nomor WA! Format 62812..."; return; }
+      if(pass!==pass2){ err.innerText="Ulang sandi tidak sama!"; return; }
+      if(pass.length<6){ err.innerText="Sandi minimal 6 karakter!"; return; }
+      if(code!=="DEEGIZ-2026"){ err.innerText="Kode member salah! Pakai DEEGIZ-2026"; return; }
+      const q=query(collection(db,"users"), where("username","==",username.toLowerCase()));
+      const qs=await getDocs(q);
+      if(!qs.empty){ err.innerText="Username sudah dipakai!"; return; }
+      const cred=await createUserWithEmailAndPassword(auth,email,pass);
+      await setDoc(doc(db,"users",cred.user.uid),{username:username.toLowerCase(),name:username,email,phone,role:"member",createdAt:new Date().toISOString()});
+      try{ const s=await getDoc(doc(db,"settings","n8n")); if(s.exists()) n8nWebhook=s.data().url; if(n8nWebhook) await fetch(n8nWebhook,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({name:username,email,phone,waktu:new Date().toLocaleString("id-ID")})}); }catch(e){}
+      ok.innerText="Berhasil daftar! Cek WA kamu. Silahkan Login...";
+      switchTab("login");
+    } else { await signInWithEmailAndPassword(auth,email,pass); }
+  }catch(e){
+    if(e.code==="auth/email-already-in-use") err.innerText="Email sudah terdaftar, silahkan Login!";
+    else if(e.code==="auth/invalid-credential") err.innerText="Email / Sandi salah!";
+    else err.innerText=e.message;
+  }
+};
+window.handleLogout=async function(){ await signOut(auth); };
+window.showSection=function(id){
+  ["home","modul","progres","link","library","gallery","catatan","testi","n8n","profil","member","adminPanel"].forEach(s=>document.getElementById("sec-"+s).classList.add("hidden"));
+  document.getElementById("sec-"+id).classList.remove("hidden");
+  document.getElementById("pageTitle").innerText=id;
+  document.querySelectorAll("[id^='nav-']").forEach(el=>el.classList.remove("nav-active"));
+  const nav=document.getElementById("nav-"+id); if(nav) nav.classList.add("nav-active");
+  window.scrollTo(0,0); loadAll();
+};
+window.searchAll=function(v){
+  if(!v){ document.getElementById("searchResult").classList.add("hidden"); return; }
+  const res=allData.filter(x=>x.title.toLowerCase().includes(v.toLowerCase()));
+  document.getElementById("searchResult").classList.remove("hidden");
+  document.getElementById("searchList").innerHTML=res.length?res.map(r=>`<p class="text-sm py-1">• ${r.title} <span class="text-zinc-500">(${r.type})</span></p>`).join(""):"<p class='text-sm text-zinc-500'>Tidak ditemukan</p>";
+  if(v) showSection('home');
+};
+window.openAdd=function(type){
+  if((type==="progres"||type==="link"||type==="modul") && currentRole!=="admin"){ alert("Hanya Admin yang boleh tambah ini!"); return; }
+  modalType=type;
+  document.getElementById("modalTitle").innerText="Tambah "+type;
+  document.getElementById("modal").classList.remove("hidden");
+};
+window.closeModal=function(){ document.getElementById("modal").classList.add("hidden"); };
+window.saveData=async function(){
+  const t=document.getElementById("fTitle").value.trim();
+  const d=document.getElementById("fDesc").value.trim();
+  const l=document.getElementById("fLink").value.trim();
+  if(!t){ alert("Isi judul!"); return; }
+  const col=modalType==="modul"?"modules":modalType==="progres"?"progres":modalType==="link"?"links":modalType==="library"?"library":modalType==="gallery"?"gallery":modalType==="testi"?"testi":modalType==="kontribusi"?"library":"catatan";
+  await addDoc(collection(db,col),{title:t,desc:d,link:l,ownerId:currentUser.uid,ownerName:currentUsername,createdAt:Date.now()});
+  document.getElementById("fTitle").value=""; document.getElementById("fDesc").value=""; document.getElementById("fLink").value="";
+  closeModal(); loadAll();
+};
+window.deleteItem=async function(col,id,ownerId){
+  if(currentRole!=="admin" && ownerId!==currentUser.uid){ alert("Kamu hanya bisa hapus milikmu sendiri!"); return; }
+  if(!confirm("Hapus?")) return;
+  await deleteDoc(doc(db,col,id)); loadAll();
+};
+window.saveN8n=async function(){ if(currentRole!=="admin") return; const v=document.getElementById("n8nInput").value.trim(); await setDoc(doc(db,"settings","n8n"),{url:v}); n8nWebhook=v; document.getElementById("n8nUrlView").innerText=v; alert("N8N tersimpan!"); };
+window.saveN8n2=async function(){ if(currentRole!=="admin") return; const v=document.getElementById("n8nInput2").value.trim(); await setDoc(doc(db,"settings","n8n"),{url:v}); n8nWebhook=v; alert("N8N tersimpan!"); };
+window.changePassword=async function(){
+  const p1=document.getElementById("newPass").value, p2=document.getElementById("newPass2").value, msg=document.getElementById("passMsg");
+  if(p1.length<6){ msg.innerText="Sandi minimal 6 karakter!"; msg.style.color="red"; return; }
+  if(p1!==p2){ msg.innerText="Ulang sandi tidak sama!"; msg.style.color="red"; return; }
+  try{ await updatePassword(auth.currentUser,p1); msg.innerText="✅ Sandi berhasil diubah!"; msg.style.color="green"; document.getElementById("newPass").value=""; document.getElementById("newPass2").value=""; }
+  catch(e){ msg.innerText="Gagal: "+e.message+" (Logout & login ulang dulu)"; msg.style.color="red"; }
+};
+async function loadAll(){
+  try{ const ts=await getDoc(doc(db,"settings","theme")); if(ts.exists()){ const t=ts.data(); document.documentElement.style.setProperty("--main",t.main); document.documentElement.style.setProperty("--bg",t.bg); document.documentElement.style.setProperty("--card",t.card); } }catch(e){}
+  try{ const ns=await getDoc(doc(db,"settings","n8n")); if(ns.exists()){ n8nWebhook=ns.data().url; document.getElementById("n8nUrlView").innerText=n8nWebhook; document.getElementById("n8nInput").value=n8nWebhook; document.getElementById("n8nInput2").value=n8nWebhook; } }catch(e){}
+  allData=[];
+  try{
+    const ms=await getDocs(collection(db,"modules"));
+    let mods=ms.docs.map(d=>({id:d.id,...d.data()}));
+    if(mods.length===0) mods=[{id:"d1",title:"ANTIGRAVITY IDE: MEMBUAT WEB APP DENGAN GOOGLE APPS SCRIPT",desc:"Ini adalah modul utama yang wajib diselesaikan. Kalian bisa menonton modul berikut sambil praktek agar tidak terjadi kesalahan selama proses pengerjaan Web App.",link:"",progress:"10/10 Selesai (100%)",materi:"10 Materi"},{id:"d2",title:"GEMINI WEB: MEMBUAT WEB APP DENGAN GOOGLE APP SCRIPT",desc:"Pelajari materi fundamental web app AI terstruktur bersama mentor Deegiz.",link:"",progress:"3/5 Selesai (60%)",materi:"5 Materi"}];
+    mods.forEach(m=>allData.push({title:m.title,type:"Modul"}));
+    const html=mods.map((m,i)=>`<div class="card p-5 rounded-2xl border-t-4 border-t-yellow-500"><div class="flex flex-wrap gap-2 mb-4"><span class="text-[10px] bg-yellow-500 text-black font-bold px-2 py-1 rounded-full">★ REKOMENDASI</span><span class="text-[10px] bg-purple-900/40 px-2 py-1 rounded-full">MODUL 0${i+1}</span><span class="text-[10px] bg-teal-900/40 px-2 py-1 rounded-full">MULAI DARI SINI</span><span class="ml-auto text-[10px] bg-green-900/40 text-green-300 px-2 py-1 rounded-full">${m.progress||"0/0"}</span></div><h3 class="font-black text-lg leading-tight">${m.title}</h3><p class="text-sm text-zinc-400 mt-2 leading-relaxed">${m.desc||""}</p><div class="flex justify-between items-center mt-4"><span class="text-xs text-zinc-500">Daftar Materi</span><span class="text-xs text-zinc-400">${m.materi||""}</span></div>${m.link?`<a href="${m.link}" target="_blank" class="block mt-3 bg-green-500 text-black text-xs font-bold px-4 py-2 rounded-full text-center">TONTON VIDEO</a>`:""}<div class="flex gap-2 mt-3">${currentRole==="admin"?`<button onclick="deleteItem('modules','${m.id}','')" class="bg-red-500/20 text-red-400 text-xs font-bold px-3 py-2 rounded-full">Hapus (Admin)</button>`:""}<button onclick="showSection('progres')" class="bg-zinc-800 text-xs font-bold px-4 py-2 rounded-full">MASUK PROGRES →</button></div></div>`).join("");
+    document.getElementById("modulList").innerHTML=html;
+    document.getElementById("modulListHome").innerHTML=html;
+  }catch(e){}
+  try{ const ps=await getDocs(collection(db,"progres")); let arr=ps.docs.map(d=>({id:d.id,...d.data()})); arr.forEach(a=>allData.push({title:a.title,type:"Progres"})); document.getElementById("progresList").innerHTML=arr.length?arr.map(p=>`<div class="card p-4 rounded-2xl flex justify-between items-center"><div><p class="font-bold">${p.title}</p><p class="text-sm text-zinc-400">${p.desc||""}</p></div>${currentRole==="admin"?`<button onclick="deleteItem('progres','${p.id}','')" class="text-red-400 text-sm font-bold">Hapus</button>`:"<span class='text-xs bg-green-900/40 text-green-300 px-3 py-1 rounded-full'>Lihat</span>"}</div>`).join(""):"<p class='text-zinc-500'>Belum ada progres. Admin bisa tambah.</p>"; }catch(e){}
+  try{ const ls=await getDocs(collection(db,"links")); document.getElementById("linkList").innerHTML=ls.docs.map(d=>{ const v=d.data(); return `<div class="card p-4 rounded-2xl flex justify-between items-center"><div><p class="font-bold">🔗 ${v.title}</p><p class="text-sm text-zinc-400">${v.desc||""}</p></div><div class="flex gap-2">${v.link?`<a href="${v.link}" target="_blank" class="bg-green-500 text-black text-xs font-bold px-4 py-2 rounded-full">BUKA</a>`:""}${currentRole==="admin"?`<button onclick="deleteItem('links','${d.id}','')" class="text-red-400 text-sm font-bold">Hapus</button>`:""}</div></div>` }).join("")||"<p class='text-zinc-500'>Belum ada link.</p>"; }catch(e){}
+  try{ const ls=await getDocs(collection(db,"library")); let arr=ls.docs.map(d=>({id:d.id,...d.data()})); document.getElementById("libCount").innerText=arr.length+" Komponen UI"; document.getElementById("libraryList").innerHTML=arr.map(v=>`<div class="card p-4 rounded-2xl flex justify-between"><div><p class="font-bold">🧩 ${v.title}</p><p class="text-sm text-zinc-400">${v.desc||""} • @${v.ownerName||""}</p></div><button onclick="deleteItem('library','${v.id}','${v.ownerId}')" class="text-red-400 text-sm font-bold">Hapus</button></div>`).join("")||"<p class='text-zinc-500'>Belum ada library.</p>"; }catch(e){}
+  try{ const gs=await getDocs(collection(db,"gallery")); let arr=gs.docs.map(d=>({id:d.id,...d.data()})); if(currentRole!=="admin") arr=arr.filter(x=>x.ownerId===currentUser.uid); document.getElementById("galleryList").innerHTML=arr.map(g=>`<div class="card p-4 rounded-2xl"><p class="font-bold">${g.title}</p><p class="text-sm text-zinc-400">${g.desc||""} • @${g.ownerName||""}</p>${g.link?`<a href="${g.link}" target="_blank" class="text-green-400 text-sm font-bold">Lihat Karya →</a>`:""}<button onclick="deleteItem('gallery','${g.id}','${g.ownerId}')" class="block text-red-400 text-xs font-bold mt-2">Hapus</button></div>`).join("")||"<p class='text-zinc-500 col-span-2'>Belum ada karya.</p>"; }catch(e){}
+  try{ const cs=await getDocs(collection(db,"catatan")); let arr=cs.docs.map(d=>({id:d.id,...d.data()})); if(currentRole!=="admin") arr=arr.filter(x=>x.ownerId===currentUser.uid); document.getElementById("catatanList").innerHTML=arr.map(c=>`<div class="card p-4 rounded-2xl"><p class="font-bold">📝 ${c.title}</p><p class="text-sm">${c.desc||""}</p><p class="text-xs text-zinc-500 mt-1">@${c.ownerName||""}</p><button onclick="deleteItem('catatan','${c.id}','${c.ownerId}')" class="text-red-400 text-xs font-bold mt-2">Hapus</button></div>`).join("")||"<p class='text-zinc-500'>Belum ada catatan.</p>"; }catch(e){}
+  try{ const ts=await getDocs(collection(db,"testi")); document.getElementById("testiList").innerHTML=ts.docs.map(d=>{ const v=d.data(); return `<div class="card p-4 rounded-2xl"><p>⭐⭐⭐⭐⭐</p><p class="font-bold mt-1">${v.title}</p><p class="text-sm text-zinc-400">${v.desc||""}</p><p class="text-xs text-zinc-500">- @${v.ownerName||""}</p></div>` }).join("")||"<p class='text-zinc-500'>Belum ada testimoni.</p>"; }catch(e){}
+  if(currentRole==="admin"){ try{ const us=await getDocs(collection(db,"users")); let users=us.docs.map(d=>({id:d.id,...d.data()})); document.getElementById("memberCount").innerText=users.length; document.getElementById("memberCountDesk").innerText=users.length; document.getElementById("memberList").innerHTML=users.map(u=>`<div class="card p-4 rounded-2xl flex justify-between"><div><p class="font-bold">@${u.username||u.name} <span class="text-xs px-2 py-1 rounded-full ${u.role==="admin"?"bg-red-900/40 text-red-300":"bg-green-900/40 text-green-300"}">${u.role}</span></p><p class="text-sm text-zinc-400">${u.email} • WA: ${u.phone||"-"}</p></div></div>`).join(""); }catch(e){} }
+}
+onAuthStateChanged(auth, async (user)=>{
+  if(user){
+    currentUser=user;
+    document.getElementById("authBox").classList.add("hidden");
+    document.getElementById("appBox").classList.remove("hidden");
+    document.getElementById("bottomNav").classList.remove("hidden");
+    document.getElementById("bottomNav").classList.add("flex");
+    try{ const snap=await getDoc(doc(db,"users",user.uid)); if(snap.exists()){ const d=snap.data(); currentUsername=d.username||d.name||"Member"; currentEmail=d.email; currentPhone=d.phone||"-"; currentRole=d.role||"member"; } }catch(e){}
+    document.getElementById("userName").innerText=currentUsername;
+    document.getElementById("sideName").innerText=currentUsername;
+    document.getElementById("topName").innerText=currentUsername;
+    document.getElementById("profilUser").innerText="@"+currentUsername;
+    document.getElementById("profilEmail").innerText=currentEmail;
+    document.getElementById("profilPhone").innerText=currentPhone;
+    document.getElementById("profilRole").innerText=currentRole.toUpperCase();
+    const isAdmin=currentRole==="admin";
+    document.getElementById("adminMenu").classList.toggle("hidden",!isAdmin);
+    document.getElementById("adminAddModulHome").classList.toggle("hidden",!isAdmin);
+    document.getElementById("adminAddProgres").classList.toggle("hidden",!isAdmin);
+    document.getElementById("adminAddLink").classList.toggle("hidden",!isAdmin);
+    document.getElementById("n8nEdit").classList.toggle("hidden",!isAdmin);
+    loadAll();
+  } else {
+    document.getElementById("authBox").classList.remove("hidden");
+    document.getElementById("appBox").classList.add("hidden");
+    document.getElementById("bottomNav").classList.add("hidden");
+    document.getElementById("bottomNav").classList.remove("flex");
+  }
+});
+try{ const t=JSON.parse(localStorage.getItem("deegizTheme")); if(t){ document.documentElement.style.setProperty("--main",t.main); document.documentElement.style.setProperty("--bg",t.bg); document.documentElement.style.setProperty("--card",t.card); } }catch(e){}
+</script>
+</body>
+</html>
