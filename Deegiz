@@ -156,6 +156,7 @@
     <input id="fTitle" placeholder="Judul" class="w-full mt-3 p-3 rounded-xl bg-zinc-800 border border-zinc-700 outline-none">
     <textarea id="fDesc" placeholder="Deskripsi / Isi..." class="w-full mt-2 p-3 rounded-xl bg-zinc-800 border border-zinc-700 outline-none"></textarea>
     <input id="fLink" placeholder="Link (opsional)" class="w-full mt-2 p-3 rounded-xl bg-zinc-800 border border-zinc-700 outline-none">
+<input id="fFile" type="file" accept="image/*" class="w-full p-3 rounded-xl bg-[#222] text-white mt-2" style="display:none">
     <button onclick="saveData()" class="w-full bg-green-500 text-black font-bold py-3 rounded-xl mt-3">Simpan</button>
   </div>
 </div>
@@ -247,6 +248,19 @@ window.openAdd=function(type){
   modalType=type;
   document.getElementById("modalTitle").innerText="Tambah "+type;
   document.getElementById("modal").classList.remove("hidden");
+  document.getElementById("fFile").value="";
+  if(type==="gallery"){
+    document.getElementById("fLink").style.display="none";
+    document.getElementById("fFile").style.display="block";
+  } else {
+    document.getElementById("fLink").style.display="block";
+    document.getElementById("fFile").style.display="none";
+  }
+};
+  if((type==="progres"||type==="link"||type==="modul") && currentRole!=="admin"){ alert("Hanya Admin yang boleh tambah ini!"); return; }
+  modalType=type;
+  document.getElementById("modalTitle").innerText="Tambah "+type;
+  document.getElementById("modal").classList.remove("hidden");
   if(type==="gallery"){
     document.getElementById("fLink").placeholder="Link Foto saja (jpg/png)";
   } else {
@@ -255,10 +269,25 @@ window.openAdd=function(type){
 };
 window.closeModal=function(){ document.getElementById("modal").classList.add("hidden"); };
 window.saveData=async function(){
+if(modalType==="gallery"){
+  let file = document.getElementById("fFile").files[0];
+  if(!file){ alert("Pilih foto dulu dari Gallery HP / Laptop!"); return; }
+  if(!file.type.startsWith("image/")){ alert("Hanya bisa memasukan Foto!"); return; }
+  let reader = new FileReader();
+  reader.onload = async function(e){
+    document.getElementById("fLink").value = e.target.result;
+    // panggil simpan lagi tapi file udah jadi link
+    document.getElementById("fFile").value = "";
+    window.saveData();
+  };
+  reader.readAsDataURL(file);
+  return;
+}
   const t=document.getElementById("fTitle").value.trim();
   const d=document.getElementById("fDesc").value.trim();
   const l=document.getElementById("fLink").value.trim();
   if(!t){ alert("Isi judul!"); return; }
+if(modalType==="gallery" && document.getElementById("fFile").files.length===0 && !l.startsWith("data:image")){ /* sudah diproses di atas */ }
 if(modalType==="gallery" && l && !l.match(/\.(jpg|jpeg|png|webp|gif)$/i)){ alert("Gallery hanya bisa memasukan Foto!"); return; }
   const col=modalType==="modul"?"modules":modalType==="progres"?"progres":modalType==="link"?"links":modalType==="library"?"library":modalType==="gallery"?"gallery":modalType==="testi"?"testi":modalType==="kontribusi"?"library":"catatan";
   await addDoc(collection(db,col),{title:t,desc:d,link:l,ownerId:currentUser.uid,ownerName:currentUsername,createdAt:Date.now()});
