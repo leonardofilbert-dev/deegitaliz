@@ -247,6 +247,11 @@ window.openAdd=function(type){
   modalType=type;
   document.getElementById("modalTitle").innerText="Tambah "+type;
   document.getElementById("modal").classList.remove("hidden");
+  if(type==="gallery"){
+    document.getElementById("fLink").placeholder="Link Foto saja (jpg/png)";
+  } else {
+    document.getElementById("fLink").placeholder="Link";
+  }
 };
 window.closeModal=function(){ document.getElementById("modal").classList.add("hidden"); };
 window.saveData=async function(){
@@ -254,6 +259,7 @@ window.saveData=async function(){
   const d=document.getElementById("fDesc").value.trim();
   const l=document.getElementById("fLink").value.trim();
   if(!t){ alert("Isi judul!"); return; }
+if(modalType==="gallery" && l && !l.match(/\.(jpg|jpeg|png|webp|gif)$/i)){ alert("Gallery hanya bisa memasukan Foto!"); return; }
   const col=modalType==="modul"?"modules":modalType==="progres"?"progres":modalType==="link"?"links":modalType==="library"?"library":modalType==="gallery"?"gallery":modalType==="testi"?"testi":modalType==="kontribusi"?"library":"catatan";
   await addDoc(collection(db,col),{title:t,desc:d,link:l,ownerId:currentUser.uid,ownerName:currentUsername,createdAt:Date.now()});
   document.getElementById("fTitle").value=""; document.getElementById("fDesc").value=""; document.getElementById("fLink").value="";
